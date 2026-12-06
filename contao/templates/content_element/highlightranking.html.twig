@@ -33,28 +33,28 @@
                     <thead>
                     <tr>
                         {% if rankingfield != constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL') %}
-                            <th>&nbsp;</th><!-- Rangplatz -->
+                            {% block th_rang %}<th>&nbsp;</th>{% endblock %}
                         {% endif %}
                         <th>Name</th>
                         {% if not auf_mannschaftsseite %}
-                            <th>{% block th_mannschaft %}Mannschaft{% endblock %}</th>
+                            {% block th_mannschaft %}<th>Mannschaft</th>{% endblock %}
                         {% endif %}
                         {% if rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_171')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_180')
                         %}
-                            <th>{%  block th_171 %}171{% endblock %}</th>
-                            <th>{% block th_180 %}180{% endblock %}</th>
+                            {% block th_171 %}<th>171</th>{% endblock %}
+                            {% block th_180 %}<th>180</th>{% endblock %}
                         {% endif %}
                         {% if rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_HIGHFINISH')
                         %}
-                            <th>{% block th_highfinnish %}Highfinish{% endblock %}</th>
+                            {% block th_highfinnish %}<th>Highfinish</th>{% endblock %}
                         {% endif %}
                         {% if rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_SHORTLEG')
                         %}
-                            <th>{%  block th_shortleg %}Shortleg{% endblock %}</th>
+                            {% block th_shortleg %}<th>Shortleg</th>{% endblock %}
                         {% endif %}
                     </tr>
                     </thead>
