@@ -71,8 +71,8 @@
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_171')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_180')
                         %}
-                            {% block td_171 %}<td>{{ listitem.hl_171|replace({'^0': ''}) }}</td>{% endblock %}
-                            {% block td_180 %}<td>{{ listitem.hl_180|replace({'^0': ''}) }}</td>{% endblock %}
+                            {% block td_171 %}<td>{{ listitem.hl_171 }}</td>{% endblock %}
+                            {% block td_180 %}<td>{{ listitem.hl_180 }}</td>{% endblock %}
                         {% endif %}
                         {% if rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_HIGHFINISH')
