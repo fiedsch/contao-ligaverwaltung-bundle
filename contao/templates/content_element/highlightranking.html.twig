@@ -62,27 +62,27 @@
                     {% for listitem in listitems %}
                     <tr class="{{ listitem.CSS }}">
                         {% if rankingfield != constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL') %}
-                            <td>{{ listitem.hl_rang }}</td>
+                            {% block td_rang %}<td>{{ listitem.hl_rang }}</td>{% endblock %}
                         {% endif %}
-                        <td>{{ listitem.name }}</td>
+                        {% block td_mannschaft %}<td>{{ listitem.name }}</td>{% endblock %}
                         {#  auf einer Mannschaftsseite ist die Angabe der Mannschaft des Spielers wenig informativ, da immer gleich. #}
                         {% if not auf_mannschaftsseite %}<td>{{ listitem.mannschaft|raw }}</td>{% endif %}
                         {% if rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_171')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_180')
                         %}
-                            <td>{{ listitem.hl_171|replace({'^0': ''}) }}</td>
-                            <td>{{ listitem.hl_180|replace({'^0': ''}) }}</td>
+                            {% block td_171 %}<td>{{ listitem.hl_171|replace({'^0': ''}) }}</td>{% endblock %}
+                            {% block td_180 %}<td>{{ listitem.hl_180|replace({'^0': ''}) }}</td>{% endblock %}
                         {% endif %}
                         {% if rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_HIGHFINISH')
                         %}
-                        <td>{{ listitem.hl_highfinish }}</td>
+                        {% block td_highfinish %}<td>{{ listitem.hl_highfinish }}</td>{% endblock %}
                         {% endif %}
                         {% if rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_ALL')
                             or rankingfield == constant('Fiedsch\\Ligaverwaltung\\Model\\HighlightModel::TYPE_SHORTLEG')
                         %}
-                        <td>{{ listitem.hl_shortleg|raw }}</td>
+                        {% block td_shortleg %}<td>{{ listitem.hl_shortleg|raw }}</td>{% endblock %}
                         {% endif %}
                     </tr>
                     {% endfor %}
