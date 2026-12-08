@@ -190,7 +190,7 @@ class SpielplanController extends AbstractContentElementController
                 ],
 
                 // es interessiert nicht, wann und wo "Spielfei" stattfindet:
-                'am' => $spielfrei||$begegnung->postponed ? '' : sprintf('%s. %s',
+                'am' => $spielfrei ? '' : sprintf('%s. %s',
                     Date::parse('D', $begegnung->spiel_am),
                     Date::parse(Config::get('dateFormat'), $begegnung->spiel_am)
                 ),
