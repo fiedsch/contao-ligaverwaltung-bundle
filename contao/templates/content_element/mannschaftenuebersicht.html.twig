@@ -32,31 +32,33 @@
                   <table {{ liga_table_attributes }}>
                       <thead>
                       <tr>
-                          <th>{% block liga_table_th_mannschaft %}Mannschaft{% endblock %}</th>
-                          <th>{% block liga_table_th_tc %}Teamcaptain{% endblock %}</th>
-                          <th>{% block liga_table_th_spielort %}Spielort{% endblock %}</th>
+                          {% block liga_table_th_mannschaft %}<th>Mannschaft</th>{% endblock %}
+                          {% block liga_table_th_tc %}<th>Teamcaptain</th>{% endblock %}
+                          {% block liga_table_th_spielort %}<th>Spielort</th>{% endblock %}
                       </tr>
                       </thead>
                       <tbody>
                       {%  for mannschaft in ligendetails[id] %}
                           {% block liga_table_tr_mannschaft %}
                           <tr>
-                              <td>
                                   {% block liga_table_tr_mannschaft_td_mannschaft %}
-                                      {% if mannschaft.mannschaftlink is not empty %}
-                                          <a href="{{ mannschaft.mannschaftlink }}">{{ mannschaft.mannschaft }}</a>
-                                      {% else %}
-                                          {{ mannschaft.mannschaft }}
-                                      {% endif %}
+                                      <td>
+                                          {% if mannschaft.mannschaftlink is not empty %}
+                                              <a href="{{ mannschaft.mannschaftlink }}">{{ mannschaft.mannschaft }}</a>
+                                          {% else %}
+                                              {{ mannschaft.mannschaft }}
+                                          {% endif %}
+                                      </td>
                                   {% endblock %}
-                              </td>
-                              <td>
-                                  {% block liga_table_tr_mannschaft_td_tc %}
+
+                              {% block liga_table_tr_mannschaft_td_tc %}
+                                  <td>
                                       {{ mannschaft.tc[0].name|default }} {{ mannschaft.tc[0].email|default|raw }} {{ mannschaft.tc[0].mobile|default|raw }}
-                                  {% endblock %}
-                              </td>
-                              <td>
-                                  {% block liga_table_tr_mannschaft_td_spielort %}
+                                  </td>
+                              {% endblock %}
+
+                              {% block liga_table_tr_mannschaft_td_spielort %}
+                                  <td>
                                       {{ mannschaft.spielort.name }}
                                       {% if mannschaft.spielort.phone %}
                                           <br><a href="tel:{{ mannschaft.spielort.phone }}">{{ mannschaft.spielort.phone }}</a>
@@ -64,8 +66,9 @@
                                       {% if mannschaft.spielort.website %}
                                           <br><a href="{{ mannschaft.spielort.website }}">{{ mannschaft.spielort.website }}</a>
                                       {% endif %}
-                                  {% endblock %}
-                              </td>
+                                  </td>
+                              {% endblock %}
+
                           </tr>
                           {% endblock %}
                       {% endfor %}
