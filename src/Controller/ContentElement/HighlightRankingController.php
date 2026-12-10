@@ -449,7 +449,7 @@ class HighlightRankingController extends AbstractContentElementController
      * flatten an array. E.g. [1,2,[3,4],5] becomes [1,2,3,4,5].
      * Additionally the array elements will be cast to integers.
      *
-     * @return array (of integers)
+     * @return array<int>
      */
     protected static function flattenToIntArray(array $a): array
     {
