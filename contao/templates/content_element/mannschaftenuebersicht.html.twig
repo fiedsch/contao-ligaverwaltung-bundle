@@ -55,6 +55,7 @@
                                   <td>
                                       {{ mannschaft.tc[0].name|default }} {{ mannschaft.tc[0].email|default|raw }} {{ mannschaft.tc[0].mobile|default|raw }}
                                       {% if mannschaft.tc[1]|default %}
+                                          <br>
                                           {{ mannschaft.tc[1].name|default }} {{ mannschaft.tc[1].email|default|raw }} {{ mannschaft.tc[1].mobile|default|raw }}
                                       {% endif %}
                                   </td>
