@@ -1,4 +1,5 @@
 {% extends "@Contao/content_element/_base.html.twig" %}
+{% use "@Contao/component/_figure.html.twig" %}
 
 {% block content %}
 
@@ -14,10 +15,16 @@
 
     {% else %}
 
-        {% set placeholderImage = placeholderImage|default('files/assets/site/images/Darts_Logo.svg') %}
-        {% set avatarWidth = avatarWidth|default('100px') %}
-
         {% if listitems %}
+              {% set placeholderImage = placeholderImage|default('files/assets/site/images/Darts_Logo.svg') %}
+              {% set avatarWidth = avatarWidth|default(100) %}
+              {% set avatar_size = picture_config({
+                  width: avatarWidth,
+                  height: avatarWidth,
+                  resizeMode: 'proportional',
+                  sizes: '1,1.5,2',
+              })
+            %}
             <div class="table-responsive">
                 <table class="table table-hover table-condensed">
                     <thead>
@@ -43,11 +50,17 @@
                             {% block playeravatar %}
                             <td>
                                 {% if listitem.avatar and not listitem.member.anonymize %}
-                                    <figure class="image_container float_above" style="margin-right:1em;" itemscope="" itemtype="https://schema.org/ImageObject" itemprop="associatedMedia">
-                                        <a href="{{ listitem.avatar }}" data-lightbox="lb1" itemprop="contentUrl" class="cboxElement">
-                                            <img src="{{ listitem.avatar }}" class="img-thumbnail my-anywidth" width="{{ avatarWidth }}" alt="" itemprop="image">
-                                        </a>
-                                    </figure>
+                                    {% set playerimage = figure(listitem.avatar, avatar_size,
+                                        {
+                                            metadata: { alt: listitem.member.firstname~' '~listitem.member.lastname },
+                                            enableLightbox: true,
+                                            lightboxGroupIdentifier: 'lb1',
+                                            options: {
+                                                img_attr: { class: 'img-thumbnail my-anywidth', width: avatarWidth }
+                                            }
+                                        })
+                                    %}
+                                    {% include "@Contao/component/_figure.html.twig" with { figure: playerimage } %}
                                 {% else %}
                                     {# kein Bild vorhanden oder anonymisieren! #}
                                     <img src="{{ placeholderImage }}" class="img-thumbnail my-anywidth" width="{{ avatarWidth }}" alt="Platzhalterbild" itemprop="image">
