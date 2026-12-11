@@ -61,13 +61,15 @@
             </div>
         {% endif %}
     {% endif %}
-{% endblock %}
+
 
 {% block css %}
 <style>
-    .my-anywidth {
-        /* unset max-width of Bootstrap's .thumbnail */
-        max-width: initial !important;
+    .content-mannschaftsseite .img-thumbnail.my-anywidth {
+        /* remove max-width setting of Bootstrap's .thumbnail */
+        max-width: none !important;
     }
 </style>
+{% endblock %}
+
 {% endblock %}
