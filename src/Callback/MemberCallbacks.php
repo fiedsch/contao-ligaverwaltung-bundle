@@ -54,7 +54,7 @@ class MemberCallbacks
 
 
     #[AsCallback(table: 'tl_member', target: 'config.onload')]
-    public function dcaOnloadCallback(DataContainer $dc): void
+    public function dcaOnloadCallback(?DataContainer $dc = null): void
     {
         $foreignFilter = $this->getFilter(); // auch, um ggf. den Filter aus der Session zu entfernen
         if ($foreignFilter !== null && !empty($foreignFilter)) {
