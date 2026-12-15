@@ -253,7 +253,7 @@ class DataEntrySaver
             'name' => $mannschaftModel?->name ?? '',
             'available' => $players,
             'lineup' => [],
-            'played' => [],
+            'played' => [], // TODO: sollte wegen Redundanz (ist auch im 'spielplan' enthalten) weg, wird in fiedsch/begegnungserfassung (Spielerselect.vue) verwendet. Muss also erst dort angepasst werden
         ];
     }
 
