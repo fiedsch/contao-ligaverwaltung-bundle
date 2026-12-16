@@ -24,6 +24,12 @@ use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
 use Twig\Error\SyntaxError;
 
+/**
+ * Rendert eine Vue-App als Widget und speichert ggf. die dort übergebene Daten.
+ * Datenübergabe: da das name-Attribut deiner HTML-Inputs muss zwingend der Eigenschaft $this->strName der Widget-Klasse entsprechen muss,
+ * haben wir in der Vue-App ein <input type="hidden" name="vue_app">, in dem die App alle relevanten Daten als JSON bereitstellt.
+ *
+ */
 class BegegnungDataEntryWidget extends Widget
 {
     protected $blnSubmitInput = true;

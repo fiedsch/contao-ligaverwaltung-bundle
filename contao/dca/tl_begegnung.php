@@ -157,7 +157,7 @@ $GLOBALS['TL_DCA']['tl_begegnung'] = [
             'default' => '',
             'sql' => ['type' => 'blob', 'length' => AbstractMySQLPlatform::LENGTH_LIMIT_BLOB ],
         ],
-        'vue_app' => [
+        'vue_app' => [ // Note: der Name des Felds muss zwingend vue_app sein, da dies in https://github.com/fiedsch/begegnungserfassung ebenfalls so hinterlegt ist!
             'inputType' => 'begegnungdataentry_widget',
             'eval'      => ['tl_class' => 'clr long', 'doNotSaveEmpty' => true/*, 'data-turbo' => 'false'*/],
             'sql' => null, // no data
