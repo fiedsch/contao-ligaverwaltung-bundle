@@ -84,7 +84,7 @@ class DataEntrySaver
     /**
      * @throws Exception
      */
-    public static function augment(array $data): array
+    public static function augment(array &$data): void
     {
         $begegnungId = (int) $data['begegnungId'];
         $begegnungModel = BegegnungModel::findById($begegnungId);
@@ -105,7 +105,6 @@ class DataEntrySaver
             $data['highlights'] = json_decode('{}');
         }
 
-        return $data;
     }
 
     /**
@@ -259,7 +258,7 @@ class DataEntrySaver
         ];
     }
 
-    public static function fixInputEncoding(array $appData): array
+    public static function fixInputEncoding(array &$appData): void
     {
         $appData['home']['name'] = StringUtil::decodeEntities($appData['home']['name']);
         $appData['away']['name'] = StringUtil::decodeEntities($appData['away']['name']);
@@ -270,6 +269,5 @@ class DataEntrySaver
         foreach ($appData['away']['available'] as &$player) {
             $player['name'] = StringUtil::decodeEntities($player['name']);
         }
-        return $appData;
     }
 }

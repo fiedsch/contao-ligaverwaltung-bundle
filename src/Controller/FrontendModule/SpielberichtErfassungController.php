@@ -124,8 +124,8 @@ class SpielberichtErfassungController extends AbstractFrontendModuleController
             //  - Nicht speichern, wenn die Begegnung (mittlerweile) bereits veröffentlicht ist (ggf. geeignete Message) -> zeitliche Überschneidungen beim Bearbeiten
 
             $data = json_decode($data['vue_app'], true) ?? [];
-            $data = DataEntrySaver::augment($data);
-            $data = DataEntrySaver::fixInputEncoding($data);
+            DataEntrySaver::augment($data);
+            DataEntrySaver::fixInputEncoding($data);
             DataEntrySaver::handleDataEntryData((int)$data['begegnungId'], $data);
         }
     }

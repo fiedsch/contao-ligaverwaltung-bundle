@@ -61,8 +61,8 @@ readonly class BegegnungDataEntryForm
         $appData['numSlots'] = 8;
         $appData['spielplanCss'] = Spielplan::getSpielplanCss($begegnungModel->getRelated('pid')->spielplan);
         $appData['disabled'] = $begegnungModel->published;
-        $appData = DataEntrySaver::augment($appData);
-        $appData = DataEntrySaver::fixInputEncoding($appData);
+        DataEntrySaver::augment($appData);
+        DataEntrySaver::fixInputEncoding($appData);
 
         return $appData;
     }
