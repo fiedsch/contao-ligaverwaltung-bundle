@@ -27,7 +27,9 @@ use function is_array;
 
 class DataEntrySaver
 {
-    // app_data ist der "root key" der Daten, die in tl_begegnung.begegnung_data gespeichert werden!
+    /**
+     * @var string "root key" der Daten, die in tl_begegnung.begegnung_data gespeichert werden! begegnung_data ist die $strYamlColumn des BegegnungModel mit YamlGetterSetterTrait.
+     */
     const string KEY_APP_DATA = 'app_data';
 
     /**
