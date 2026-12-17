@@ -95,16 +95,70 @@ class DataEntrySaver
 
         if (!isset($data['home'])) {
             $data['home'] = self::getTeamData($begegnungModel, 'home');
+        } else {
+            self::updateTeamData($begegnungId, 'home', $data);
         }
 
         if (!isset($data['away'])) {
             $data['away'] = self::getTeamData($begegnungModel, 'away');
+        } else {
+            self::updateTeamData($begegnungId, 'away', $data);
         }
         if (!is_array($data['highlights'] ?? null) || 0 === count($data['highlights'])) {
             //$data['highlights'] = ['dummy'=>'data']; // force Object ('{ }') because it would otherwise be an empty array ('[ ]')
             $data['highlights'] = json_decode('{}');
         }
+    }
 
+    /**
+     * Die Daten zum Team aktualisieren. Die in tl_begegnung.begegnung_data gespeicherten Daten könnten veraltet sein,
+     * falls (z.B.) weitere Spieler zur Mannschaft hinzugefügt wurden (diese sollen dann in 'available' auftauchen).
+     * Datenstruktur im entsprechenden Abschnitt von $data (Bsp.):
+     * [
+     *      "key" => "home"
+     *      "name" => "DC XYZ"
+     *      "available" => array:14 [
+     *            0 => [
+     *                 "name" => "Max Mustermann"
+     *                 "id" => 1234
+     *                 "pass" => "42"
+     *             ],
+     *             ... alle verfügbaren Spieler der Mannschaft
+     *       ]
+     *      "lineup" => array [ // NICHT ändern, da User-Eingaben bei der Datenerfassung! Aber: nicht mehr vorhandene IDs entfernen (auf 0 setzen)
+     *             0 => 1234, // id des Spielers aus  "available" (s.o.) NICHT ändern
+     *             ...
+     *       ]
+     *      "played" => array [ // NICHT ändern, da User-Eingaben bei der Datenerfassung!
+     *             0 => array [
+     *                 "ids" => array [
+     *                     0 => 0
+     *                 ]
+     *                 "slot" => 1
+     *              ],
+     *              ... alle Spiele der Begegnung
+     *       ]
+     * ]
+     */
+    protected static function updateTeamData(int $begegnungId, string $homeaway, array &$data): void
+    {
+        $begegnungModel = BegegnungModel::findById($begegnungId);
+        $mannschaftModel = MannschaftModel::findById($begegnungModel->$homeaway);
+
+        // Name der Mannschaft
+        $data[$homeaway]['name'] = $mannschaftModel->name;
+
+        // Verfügbare Spieler (könnte sich z.B. durch Nachmeldungen geändert haben)
+        $data[$homeaway]['available'] = self::getAvailablePlayersData($mannschaftModel);
+
+        // 'lineup' korrigieren: Alle IDs, die nicht (mehr) in $availableIds enthalten sind
+        // (z.B. weil der zugehörige Spieler nicht mehr verfügbar ist) auf 0 ("kein Spieler" setzen)
+        $availableIds = array_map(fn($el) => $el['id'], $data[$homeaway]['available']);
+        foreach ($data[$homeaway]['lineup'] as $i => $id) {
+            if (!in_array($id, $availableIds)) {
+                $data[$homeaway]['lineup'][$i] = 0; // 0 ... 'kein Spieler'
+            }
+        }
     }
 
     /**
@@ -216,14 +270,10 @@ class DataEntrySaver
         }
     }
 
-    /**
-     * @throws Exception
-     */
-    protected static function getTeamData(BegegnungModel $begegnungModel, string $homeaway): array
+    protected static function getAvailablePlayersData(MannschaftModel $mannschaftModel): array
     {
-        $teamId = 'home' === $homeaway ? $begegnungModel->home : $begegnungModel->away;
-        $mannschaftModel = MannschaftModel::findById($teamId);
-        $spielerModel = SpielerModel::findBy(['pid=?', 'tl_spieler.active=?'], [$teamId, 1]);
+        $spielerModel = SpielerModel::findBy(['pid=?', 'tl_spieler.active=?'], [$mannschaftModel->id, 1]);
+
         $players = [];
 
         if ($spielerModel) {
@@ -248,6 +298,19 @@ class DataEntrySaver
             'id' => 0,
             'pass' => 0,
         ];
+
+        return $players;
+    }
+
+    /**
+     * @throws Exception
+     */
+    protected static function getTeamData(BegegnungModel $begegnungModel, string $homeaway): array
+    {
+        $teamId = 'home' === $homeaway ? $begegnungModel->home : $begegnungModel->away;
+        $mannschaftModel = MannschaftModel::findById($teamId);
+
+        $players = self::getAvailablePlayersData($mannschaftModel);
 
         return [
             'key' => $homeaway,
