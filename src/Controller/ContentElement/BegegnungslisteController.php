@@ -87,35 +87,38 @@ class BegegnungslisteController extends AbstractContentElementController
         }
         $template->mannschaften = $mannschaftenReduced;
         $mannschaftsIds = array_map(fn($el) => $el['mannschaft-id'], $mannschaftenReduced);
-
-        // Lookup für Labels zu den IDs von Ligen
-        $ligenmap = [];
-        foreach ($mannschaften as $mannschaft) {
-            $ligenmap[$mannschaft->getRelated('liga')->id] =
-                sprintf('%s %s',
-                    $mannschaft->getRelated('liga')->name,
-                SaisonModel::findById($mannschaft->getRelated('liga')->saison)->name, // name oder alias?
-                );
-        }
-        $template->ligenmap = $ligenmap;
-
-        // Im Template auszugebende Items (Begegnungen)
-        $begegnungen = BegegnungModel::findAll([
-            'having' => sprintf('home IN (%s) OR away IN (%s)', implode(',', $mannschaftsIds), implode(',', $mannschaftsIds)),
-            'orderBy' => 'spiel_am ASC',
-         ]);
         $listitems = [];
-        foreach ($begegnungen as $begegnung) {
-            $listitems[$begegnung->pid][] =
-                [
-                    'id' => $begegnung->id,
-                    'spiel_am' => $begegnung->spiel_am,
-                    'label' => $begegnung->getLabel('short'), // oder 'medium', d.h. mit Liga/Saison
-                    // 'erfasst' => $begegnung->erfasst, // TODO: verwenden wir dieses Feldüberhaupt? Siehe DCA, wo es nicht in der Palette ist
-                    'published' => $begegnung->published,
-                    'score' => $begegnung->getScore(),
-                    'linkedscore' => $begegnung->getLinkedScore(),
-                ];
+
+        if ($mannschaftsIds) {
+            // Lookup für Labels zu den IDs von Ligen
+            $ligenmap = [];
+            foreach ($mannschaften as $mannschaft) {
+                $ligenmap[$mannschaft->getRelated('liga')->id] =
+                    sprintf('%s %s',
+                        $mannschaft->getRelated('liga')->name,
+                        SaisonModel::findById($mannschaft->getRelated('liga')->saison)->name, // name oder alias?
+                    );
+            }
+            $template->ligenmap = $ligenmap;
+
+            // Im Template auszugebende Items (Begegnungen)
+            $begegnungen = BegegnungModel::findAll([
+                'having' => sprintf('home IN (%s) OR away IN (%s)', implode(',', $mannschaftsIds), implode(',', $mannschaftsIds)),
+                'orderBy' => 'spiel_am ASC',
+            ]);
+
+            foreach ($begegnungen as $begegnung) {
+                $listitems[$begegnung->pid][] =
+                    [
+                        'id' => $begegnung->id,
+                        'spiel_am' => $begegnung->spiel_am,
+                        'label' => $begegnung->getLabel('short'), // oder 'medium', d.h. mit Liga/Saison
+                        // 'erfasst' => $begegnung->erfasst, // TODO: verwenden wir dieses Feldüberhaupt? Siehe DCA, wo es nicht in der Palette ist
+                        'published' => $begegnung->published,
+                        'score' => $begegnung->getScore(),
+                        'linkedscore' => $begegnung->getLinkedScore(),
+                    ];
+            }
         }
         $template->listitems = $listitems;
         $template->dataentrypage = PageModel::findById($model->dataentrypage)->alias;

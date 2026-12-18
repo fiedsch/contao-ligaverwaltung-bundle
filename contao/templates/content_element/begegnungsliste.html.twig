@@ -23,48 +23,55 @@
       {% endif %}
       #}
 
-      {%  block mannschaftsauflistung %}
-          <h2>Deine Mannschaft{% if mannschaften|length > 1 %}en{% endif %}</h2>
-          <ul>
-              {% for mannschaft in mannschaften %}
-                  <li>
-                      {{ mannschaft.mannschaft }} ({{ mannschaft.liga }} {{ mannschaft.saison }})
-                  </li>
-              {% endfor %}
-          </ul>
-      {% endblock %}
+      {% if mannschaften|length == 0 %}
+          {% block keinemannschaften %}
+              Du spielst aktuell in keiner Mannschaft und kannt daher keine Spielergebnisse eingeben.
+          {% endblock %}
+      {%  else %}
 
-      <h2>Spiele Deiner Mannschaft{% if mannschaften|length > 1 %}en{% endif %}</h2>
-      {% if listitems|default %}
-          {%  block listitems %}
-              {% for liga,items in listitems|default %}
-                  <h3>{{ ligenmap[liga]|default(liga) }}</h3>
-                  <ul>
-                  {% for item in items|default %}
-                      {%  block listitem %}
-                          <li>
-                              {% if item.spiel_am %}
-                                  {{ item.spiel_am|date(contao.datim_format) }}
-                                 <br class="d-md-none">
-                              {% endif %}
-                              {% if not item.published %}
-                                  <a href="{{ prefix_url(dataentrypage~'/'~item.id~contao.page.urlSuffix) }}">
-                              {% endif %}
-                                  {{ item.label }}
-                              {% if not item.published %}
-                                  </a>
-                              {% endif %}
-                              {%  if item.published -%}
-                                  <br class="d-md-none">
-                                   (bereits veröffentlicht: {{ item.linkedscore|raw }})
-                              {% endif %}
-                          </li>
-                      {% endblock %}
+          {%  block mannschaftsauflistung %}
+              <h2>Deine Mannschaft{% if mannschaften|length > 1 %}en{% endif %}</h2>
+              <ul>
+                  {% for mannschaft in mannschaften %}
+                      <li>
+                          {{ mannschaft.mannschaft }} ({{ mannschaft.liga }} {{ mannschaft.saison }})
+                      </li>
+                  {% endfor %}
+              </ul>
+          {% endblock %}
+
+          <h2>Spiele Deiner Mannschaft{% if mannschaften|length > 1 %}en{% endif %}</h2>
+          {% if listitems|default %}
+              {%  block listitems %}
+                  {% for liga,items in listitems|default %}
+                      <h3>{{ ligenmap[liga]|default(liga) }}</h3>
+                      <ul>
+                          {% for item in items|default %}
+                              {%  block listitem %}
+                                  <li>
+                                      {% if item.spiel_am %}
+                                          {{ item.spiel_am|date(contao.datim_format) }}
+                                          <br class="d-md-none">
+                                      {% endif %}
+                                      {% if not item.published %}
+                                      <a href="{{ prefix_url(dataentrypage~'/'~item.id~contao.page.urlSuffix) }}">
+                                          {% endif %}
+                                          {{ item.label }}
+                                          {% if not item.published %}
+                                      </a>
+                                      {% endif %}
+                                      {%  if item.published -%}
+                                          <br class="d-md-none">
+                                          (bereits veröffentlicht: {{ item.linkedscore|raw }})
+                                      {% endif %}
+                                  </li>
+                              {% endblock %}
+                          {% endfor %}
+                      </ul>
                   {% endfor %}
                   </ul>
-              {% endfor %}
-          </ul>
-          {%  endblock %}
+              {%  endblock %}
+          {% endif %}
       {% endif %}
 
   {% endif %}

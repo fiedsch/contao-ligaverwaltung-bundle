@@ -75,8 +75,10 @@ class LigaVerwaltungHelper
 
         // Mannschaften aus den $ligenIds, in denen einer der zum Member gehörenden Spieler ($spielerCollection) spielt
         $mannschaftsliste = [];
-        foreach ($spielerCollection as $spielerModel) {
-            $mannschaftsliste[] = $spielerModel->getRelated('pid');
+        if ($spielerCollection) {
+            foreach ($spielerCollection as $spielerModel) {
+                $mannschaftsliste[] = $spielerModel->getRelated('pid');
+            }
         }
         // Reduzieren auf die konfigurierten Saisons und aktive Mannschaften
         $mannschaftsliste = array_filter($mannschaftsliste,
