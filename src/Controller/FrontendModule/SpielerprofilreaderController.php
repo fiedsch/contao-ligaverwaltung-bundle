@@ -144,7 +144,7 @@ WHERE (
     tl_spiel.home = :spieler_id OR tl_spiel.away = :spieler_id -- Einzel
     OR tl_spiel.home2 = :spieler_id OR tl_spiel.away2 = :spieler_id -- Doppel
     ) AND tl_begegnung.published=1
-ORDER BY tl_begegnung.spiel_tag ASC
+ORDER BY tl_begegnung.spiel_tag ASC, tl_spiel.slot ASC
 SQL;
 
         $statement = $this->connection->prepare($sql);
