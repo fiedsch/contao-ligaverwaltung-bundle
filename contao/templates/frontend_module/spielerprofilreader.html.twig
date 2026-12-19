@@ -3,15 +3,18 @@
 {% block content %}
 
     <h1>{{ liga.name }} {{ saison.name }}, {{ mannschaft.name }}</h1>
-    <h2>Spieler{% if member.gender == 'female'%}in{% endif%} {{ member.firstname }} {{ member.lastname }}</h2>
+    {%  set spielername %}
+        {% if member.anonymize %}
+            {{ constant('\Fiedsch\\Ligaverwaltung\\Model\\SpielerModel::ANONYM_LABEL') }}
+        {% else %}
+            {{ member.firstname }} {{ member.lastname }}
+        {% endif %}
+    {% endset %}
+    {% set spielerid = spieler.id %}
 
-    {# <pre>{{ spieler|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre> #}
+    <h2>Spieler{% if member.gender == 'female' and not member.anonymize %}in{% endif%} {{ spielername }}</h2>
 
-    {#
-    <h2>Member</h2>
-    {{ member.firstname }} {{ member.lastname }}
-    <pre>{{ member|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
-     #}
+     {# <pre>{{ spieler|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>  #}
 
     {# <h2>Spiele von {{ member.firstname }} {{ member.lastname }}</h2> #}
     <table class="table table-small">
@@ -28,31 +31,51 @@
         </tr>
         </thead>
         <tbody>
-    {%  for spiel in spiele %}
-{# <pre>{{ spiel| json_encode(constant('JSON_PRETTY_PRINT'))}}</pre>  #}
-        <tr>
-            <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td>
-            <td>Spieltag {{ spiel.spiel_tag }}</td>
-            <td>{{ spiel.slot }}</td>
-            <td>{{ spiel.mannschaft_home_name }}</td><td>{{ spiel.mannschaft_away_name }}</td>
-            <td>{{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
-                {% if spiel.spieltype == 2 %}{#  Doppel #}
-                    und {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
-                {% endif %}
-            </td>
-            <td>
-                {{ spiel.member_away_firstname }} {{ spiel.member_away_lastname }}
-                {% if spiel.spieltype == 2 %}{#  Doppel #}
-                    und {{ spiel.member_away2_firstname }} {{ spiel.member_away2_lastname }}
-                {% endif %}
-            </td>
-            <td>
-                {{ spiel.score_home }} : {{ spiel.score_away }}
-            </td>
-        </tr>
-    {%  endfor %}
+        {%  for spiel in spiele %}
+            {# <pre>{{ spiel|json_encode(constant('JSON_PRETTY_PRINT'))}}</pre> #}
+            <tr>
+                <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td>
+                <td>{{ spiel.spiel_tag }}</td>
+                <td>{{ spiel.slot }}</td>
+                <td>{{ spiel.mannschaft_home_name }}</td><td>{{ spiel.mannschaft_away_name }}</td>
+                {# Spielernamen ggf. anonymisiert, falls das im zugehörigen Mitglied so hinterlegt ist #}
+                <td>
+                    {% if spiel.home == spielerid %}
+                        {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                    {% else %}
+                        {{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
+                    {% endif %}
+                    {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
+                        und
+                        {% if spiel.home2 == spielerid %}
+                            {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                        {% else %}
+                            {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
+                        {% endif %}
+                    {% endif %}
+                </td>
+                <td>
+                    {%  if spiel.away == spielerid %}
+                        {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                    {% else %}
+                        {{ spiel.member_away_firstname }} {{ spiel.member_away_lastname }}
+                    {% endif %}
+                    {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
+                        und
+                        {%  if spiel.away2 == spielerid %}
+                            {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                        {% else %}
+                            {{ spiel.member_away2_firstname }} {{ spiel.member_away2_lastname }}
+                        {% endif %}
+                    {% endif %}
+                </td>
+                <td>
+                    {{ spiel.score_home }} : {{ spiel.score_away }}
+                </td>
+            </tr>
+        {%  endfor %}
         </tbody>
-        </table>
+    </table>
 
 {% endblock %}
 
