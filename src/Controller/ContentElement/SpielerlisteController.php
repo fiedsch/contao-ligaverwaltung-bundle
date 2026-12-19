@@ -19,13 +19,18 @@ use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Fiedsch\Ligaverwaltung\Helper\DCAHelper;
+use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Model\SpielerModel;
 use Contao\FilesModel;
 use Contao\StringUtil;
+use Contao\Config;
+use Contao\PageModel;
 use Fiedsch\Ligaverwaltung\Trait\TlModeTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Contao\CoreBundle\Routing\ContentUrlGenerator;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Exception;
 use function Symfony\Component\String\u;
 
@@ -36,6 +41,10 @@ use function Symfony\Component\String\u;
 )]
 class SpielerlisteController extends AbstractContentElementController
 {
+    public function __construct(private readonly ContentUrlGenerator $contentUrlGenerator)
+    {
+    }
+
     use TlModeTrait;
 
     /**
@@ -77,6 +86,14 @@ class SpielerlisteController extends AbstractContentElementController
             $allespieler = [];
         }
 
+        $spielerprofilpageUrl = '';
+        $spielerprofilpageId = Config::get('spielerprofilpage');
+        if ($spielerprofilpageId) {
+            $spielerprofilpage = PageModel::findById($spielerprofilpageId);
+            $url = $this->contentUrlGenerator->generate($spielerprofilpage, [], UrlGeneratorInterface::ABSOLUTE_PATH);
+            $spielerprofilpageUrl = UrlHelper::asFolderUrl($url, 'id', $spielerprofilpage->urlSuffix);
+        }
+
         $listitems = [];
 
         foreach ($allespieler as $spieler) {
@@ -113,9 +130,11 @@ class SpielerlisteController extends AbstractContentElementController
                 'avatar' => FilesModel::findByUUid($member->avatar)?->path,
                 'meta' => join(', ', $metaInformationOnPlayer),
                 'position' => join(', ', $positionOfPlayer),
+                'isTC' => $spieler->teamcaptain || $spieler->co_teamcaptain,
             ];
         }
 
+        $template->spielerprofilpageUrl = $spielerprofilpageUrl;
         $template->mannschaft = $model->mannschaft;
         $template->listitems = $listitems;
         $template->showdetails = $model->showdetails;

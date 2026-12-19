@@ -41,11 +41,20 @@
                     <tbody>
                     {% for listitem in listitems %}
                         <tr>
-                            {% block playername %}<td>{% if listitem.member.anonymize %}***{%  else %}{{ listitem.member.firstname }} {{ listitem.member.lastname }}{% endif %}</td>{% endblock %}
-                            {% block playerpass %}<td>{% if listitem.member.anonymize %}***{%  else %}{{ listitem.member.passnummer }}{% endif %}</td>{% endblock %}
+                            {% block playername %}
+                                <td>
+                                {% if spielerprofilpageUrl is not empty %}
+                                    <a href="{{ spielerprofilpageUrl }}?id={{ listitem.spieler.id }}">
+                                {% endif %}
+                                {% if listitem.member.anonymize %}{{ constant('\Fiedsch\\Ligaverwaltung\\Model\\SpielerModel::ANONYM_LABEL') }}{%  else %}{{ listitem.member.firstname }} {{ listitem.member.lastname }}{% endif %}
+                                {% if spielerprofilpageUrl is not empty %}
+                                    </a>
+                                {% endif %}
+                                </td>{% endblock %}
+                            {% block playerpass %}<td>{% if listitem.member.anonymize %}{{ constant('\Fiedsch\\Ligaverwaltung\\Model\\SpielerModel::ANONYM_LABEL') }}{%  else %}{{ listitem.member.passnummer }}{% endif %}</td>{% endblock %}
                             {% block playerposition %}<td>{{ listitem.position|default }}</td>{% endblock %}
                             {% if showdetails %}
-                                {% block playerdetails %}<td>{% if listitem.member.anonymize %}***{%  else %}{{ listitem.meta|raw }}{% endif %}</td>{% endblock %}
+                                {% block playerdetails %}<td>{% if listitem.isTC %}{% if listitem.member.anonymize %}{{ constant('\Fiedsch\\Ligaverwaltung\\Model\\SpielerModel::ANONYM_LABEL') }}{%  else %}{{ listitem.meta|raw }}{% endif %}{% endif %}</td>{% endblock %}
                             {% endif %}
                             {% block playeravatar %}
                             <td>
