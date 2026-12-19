@@ -1,0 +1,83 @@
+{% extends "@Contao/content_element/_base.html.twig" %}
+
+{% block content %}
+
+    <h1>{{ liga.name }} {{ saison.name }}, {{ mannschaft.name }}</h1>
+    <h2>Spieler{% if member.gender == 'female'%}in{% endif%} {{ member.firstname }} {{ member.lastname }}</h2>
+
+    {# <pre>{{ spieler|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre> #}
+
+    {#
+    <h2>Member</h2>
+    {{ member.firstname }} {{ member.lastname }}
+    <pre>{{ member|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+     #}
+
+    {# <h2>Spiele von {{ member.firstname }} {{ member.lastname }}</h2> #}
+    <table class="table table-small">
+        <thead>
+        <tr>
+            <th>Liga</th>
+            <th>Spieltag</th>
+            <th>Spiel Nr.</th>
+            <th>Heim</th>
+            <th>Auswärts</th>
+            <th>Heim</th>
+            <th>Auswärts</th>
+            <th>Ergebnis</th>
+        </tr>
+        </thead>
+        <tbody>
+    {%  for spiel in spiele %}
+{# <pre>{{ spiel| json_encode(constant('JSON_PRETTY_PRINT'))}}</pre>  #}
+{#
+    {
+        "slot": 18,
+        "home": 1230,
+        "away": 1234,
+        "home2": 11378,
+        "away2": 11492,
+        "score_home": 1,
+        "score_away": 2,
+        "spieltype": 2,
+        "spiel_tag": 9,
+        "liga_name": "MeD",
+        "saison_name": "2026\/2027",
+        "mannschaft_home_name": "Looney Tunes",
+        "mannschaft_away_name": "The Boys",
+        "member_home_firstname": "Carol",
+        "member_home_lastname": "Zehetmeier",
+        "member_away_firstname": "Dominic",
+        "member_away_lastname": "Stengl",
+        "member_home2_firstname": "Ronny",
+        "member_home2_lastname": "M\u00fcller",
+        "member_away2_firstname": "Michael",
+        "member_away2_lastname": "Neumeier"
+    }
+#}
+        <tr>
+            <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td>
+            <td>Spieltag {{ spiel.spiel_tag }}</td>
+            <td>{{ spiel.slot }}</td>
+            <td>{{ spiel.mannschaft_home_name }}</td><td>{{ spiel.mannschaft_away_name }}</td>
+            <td>{{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
+                {% if spiel.spieltype == 2 %}{#  Doppel #}
+                    und {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
+                {% endif %}
+            </td>
+            <td>
+                {{ spiel.member_away_firstname }} {{ spiel.member_away_lastname }}
+                {% if spiel.spieltype == 2 %}{#  Doppel #}
+                    und {{ spiel.member_away2_firstname }} {{ spiel.member_away2_lastname }}
+                {% endif %}
+            </td>
+            <td>
+                {{ spiel.score_home }} : {{ spiel.score_away }}
+            </td>
+        </tr>
+    {%  endfor %}
+        </tbody>
+        </table>
+
+{% endblock %}
+

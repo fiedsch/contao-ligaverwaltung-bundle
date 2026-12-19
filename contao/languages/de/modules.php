@@ -87,3 +87,8 @@ $GLOBALS['TL_LANG']['FMD']['spielbericht_erfassung'] = [
     'Erfassung eines Spielberichts',
     'Dateneingabe für einen Spielbericht im Frontend.',
 ];
+
+$GLOBALS['TL_LANG']['FMD']['spielerprofilreader'] = [
+    'Spielerprofil Reader',
+    'Profil eines Spielers (einer Mannschaft in einer Saison)',
+];
