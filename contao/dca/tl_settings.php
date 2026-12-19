@@ -12,7 +12,7 @@ declare(strict_types=1);
  * @license https://opensource.org/licenses/MIT
  */
 
-$GLOBALS['TL_DCA']['tl_settings']['palettes']['default'] .= ';{ligaverwaltung_legend},ligaverwaltung_exclusive_model,ligaverwaltung_ranking_model,teampage,spielberichtpage,show_verband_in_select';
+$GLOBALS['TL_DCA']['tl_settings']['palettes']['default'] .= ';{ligaverwaltung_legend},ligaverwaltung_exclusive_model,ligaverwaltung_ranking_model,teampage,spielberichtpage,spielerprofilpage,show_verband_in_select';
 
 $GLOBALS['TL_DCA']['tl_settings']['fields']['ligaverwaltung_exclusive_model'] = [
     'inputType' => 'select',
@@ -29,6 +29,14 @@ $GLOBALS['TL_DCA']['tl_settings']['fields']['teampage'] = [
 ];
 
 $GLOBALS['TL_DCA']['tl_settings']['fields']['spielberichtpage'] = [
+    'inputType' => 'pageTree',
+    'search' => false,
+    'filter' => false,
+    'sorting' => false,
+    'eval' => ['mandatory' => false, 'multiple' => false, 'fieldType' => 'radio', 'tl_class' => 'clr long'],
+];
+
+$GLOBALS['TL_DCA']['tl_settings']['fields']['spielerprofilpage'] = [
     'inputType' => 'pageTree',
     'search' => false,
     'filter' => false,

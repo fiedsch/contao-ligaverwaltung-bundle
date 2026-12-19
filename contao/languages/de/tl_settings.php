@@ -29,6 +29,10 @@ $GLOBALS['TL_LANG']['tl_settings']['spielberichtpage'] = [
     'Die Seite, auf der das Spielbericht Reader Modul eingebunden ist.',
 ];
 
+$GLOBALS['TL_LANG']['tl_settings']['spielerprofilpage'] = [
+    'Spielerprofil-Seite',
+    'Die Seite, auf der das Spielerprofil eines Spielers (einer Mannschaft, einer Liga, ...) eingebunden ist.',
+];
 $GLOBALS['TL_LANG']['tl_settings']['ligaverwaltung_ranking_model'] = [
     'Sortierung Spieler-Ranking ("Punktevergabe")',
     'Regelt die Punktevergabe und damit die Sortierlogik in den Spieler-Rankings.',
