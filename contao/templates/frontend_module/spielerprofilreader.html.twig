@@ -30,31 +30,6 @@
         <tbody>
     {%  for spiel in spiele %}
 {# <pre>{{ spiel| json_encode(constant('JSON_PRETTY_PRINT'))}}</pre>  #}
-{#
-    {
-        "slot": 18,
-        "home": 1230,
-        "away": 1234,
-        "home2": 11378,
-        "away2": 11492,
-        "score_home": 1,
-        "score_away": 2,
-        "spieltype": 2,
-        "spiel_tag": 9,
-        "liga_name": "MeD",
-        "saison_name": "2026\/2027",
-        "mannschaft_home_name": "Looney Tunes",
-        "mannschaft_away_name": "The Boys",
-        "member_home_firstname": "Carol",
-        "member_home_lastname": "Zehetmeier",
-        "member_away_firstname": "Dominic",
-        "member_away_lastname": "Stengl",
-        "member_home2_firstname": "Ronny",
-        "member_home2_lastname": "M\u00fcller",
-        "member_away2_firstname": "Michael",
-        "member_away2_lastname": "Neumeier"
-    }
-#}
         <tr>
             <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td>
             <td>Spieltag {{ spiel.spiel_tag }}</td>
