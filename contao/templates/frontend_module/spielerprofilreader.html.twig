@@ -20,7 +20,7 @@
     <table class="table table-small">
         <thead>
         <tr>
-            <th>Liga</th>
+            {# <th>Liga</th> #}
             <th>Spieltag</th>
             <th>Spiel Nr.</th>
             <th>Heim</th>
@@ -34,7 +34,7 @@
         {%  for spiel in spiele %}
             {# <pre>{{ spiel|json_encode(constant('JSON_PRETTY_PRINT'))}}</pre> #}
             <tr>
-                <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td>
+                {# <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td> #}
                 <td>{{ spiel.spiel_tag }}</td>
                 <td>{{ spiel.slot }}</td>
                 <td>{{ spiel.mannschaft_home_name }}</td><td>{{ spiel.mannschaft_away_name }}</td>
