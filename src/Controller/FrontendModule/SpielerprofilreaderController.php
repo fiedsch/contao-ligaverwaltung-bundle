@@ -98,8 +98,9 @@ class SpielerprofilreaderController extends AbstractFrontendModuleController
         $template->spieler = $spieler->row();
         $avatar = FilesModel::findByUuid($member->avatar);
         $template->member = [
+            'anonymize' => $member->anonymize,
             'firstname' => $member->firstname,
-            'lastname' => $member->lastname,
+            'lastname'  => $member->lastname,
             'avatar' => $avatar ? $avatar->path : '',
             // Für TCs die Kontaktinfo
             'isTc' => $spieler->teamcaptain || $spieler->co_teamcaptain,
@@ -116,7 +117,7 @@ class SpielerprofilreaderController extends AbstractFrontendModuleController
         $sql = <<<SQL
 SELECT
     tl_spiel.slot, tl_spiel.home, tl_spiel.away, tl_spiel.home2, tl_spiel.away2, tl_spiel.score_home, tl_spiel.score_away, tl_spiel.spieltype
-    , tl_begegnung.spiel_tag as spiel_tag, tl_begegnung.home, tl_begegnung.away
+    , tl_begegnung.spiel_tag as spiel_tag, tl_begegnung.home as begegnung_home, tl_begegnung.away as begegnung_away
     , tl_liga.name as liga_name
     , tl_saison.name as saison_name
     , tl_mannschaft_home.name as mannschaft_home_name, tl_mannschaft_away.name as mannschaft_away_name
@@ -124,7 +125,6 @@ SELECT
     , tl_member_away.firstname as member_away_firstname, tl_member_away.lastname as member_away_lastname
     , tl_member_home2.firstname as member_home2_firstname, tl_member_home2.lastname as member_home2_lastname
     , tl_member_away2.firstname as member_away2_firstname, tl_member_away2.lastname as member_away2_lastname
-    -- , tl_spieler_home.*, tl_spieler_away.*
 FROM tl_spiel
 LEFT JOIN tl_begegnung ON (tl_spiel.pid = tl_begegnung.id)
 LEFT JOIN tl_mannschaft as tl_mannschaft_home ON (tl_begegnung.home = tl_mannschaft_home.id)
