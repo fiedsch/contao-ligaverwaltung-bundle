@@ -140,8 +140,10 @@ LEFT JOIN tl_member as tl_member_home ON (tl_spieler_home.member_id = tl_member_
 LEFT JOIN tl_member as tl_member_away ON (tl_spieler_away.member_id = tl_member_away.id)
 LEFT JOIN tl_member as tl_member_home2 ON (tl_spieler_home2.member_id = tl_member_home2.id AND tl_spiel.home2 > 0) -- Doppel
 LEFT JOIN tl_member as tl_member_away2 ON (tl_spieler_away2.member_id = tl_member_away2.id AND tl_spiel.away2 > 0) -- Doppel
-WHERE tl_spiel.home = :spieler_id OR tl_spiel.away = :spieler_id -- Einzel
-   OR tl_spiel.home2 = :spieler_id OR tl_spiel.away2 = :spieler_id -- Doppel
+WHERE (
+    tl_spiel.home = :spieler_id OR tl_spiel.away = :spieler_id -- Einzel
+    OR tl_spiel.home2 = :spieler_id OR tl_spiel.away2 = :spieler_id -- Doppel
+    ) AND tl_begegnung.published=1
 ORDER BY tl_begegnung.spiel_tag ASC
 SQL;
 
