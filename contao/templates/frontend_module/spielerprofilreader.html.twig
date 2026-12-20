@@ -1,8 +1,18 @@
 {% extends "@Contao/content_element/_base.html.twig" %}
+{% use "@Contao/component/_figure.html.twig" %}
 
 {% block content %}
 
-    <h1>{{ liga.name }} {{ saison.name }}, {{ mannschaft.name }}</h1>
+    {% set placeholderImage = placeholderImage|default('files/assets/site/images/Darts_Logo.svg') %}
+    {% set avatarWidth = avatarWidth|default(100) %}
+    {% set avatar_size = picture_config({
+        width: avatarWidth,
+        height: avatarWidth,
+        resizeMode: 'proportional',
+        sizes: '1,1.5,2',
+    })
+    %}
+
     {%  set spielername %}
         {% if member.anonymize %}
             {{ constant('\Fiedsch\\Ligaverwaltung\\Model\\SpielerModel::ANONYM_LABEL') }}
@@ -10,72 +20,132 @@
             {{ member.firstname }} {{ member.lastname }}
         {% endif %}
     {% endset %}
+    {%  set spielerbild %}
+        {% if member.anonymize or member.avatar is empty %}
+            {# anonymisieren oder kein Bild vorhanden #}
+            {#  <img src="{{ placeholderImage }}" class="img-thumbnail my-anywidth" width="{{ avatarWidth }}" alt="Platzhalterbild" itemprop="image"> #}
+        {% else %}
+            {% set playerimage = figure(member.avatar, avatar_size,
+                {
+                    metadata: { alt: member.firstname~' '~member.lastname },
+                    enableLightbox: true,
+                    lightboxGroupIdentifier: 'lb1',
+                    options: {
+                    img_attr: { class: 'img-thumbnail my-anywidth', width: avatarWidth }
+                }
+                })
+            %}
+            {% include "@Contao/component/_figure.html.twig" with { figure: playerimage } %}
+        {% endif %}
+    {% endset %}
     {% set spielerid = spieler.id %}
 
-    <h2>Spieler{% if member.gender == 'female' and not member.anonymize %}in{% endif%} {{ spielername }}</h2>
+    {% block headline %}
+        <h1>
+        {{- spielername }},
+        {% if mannschaftsseiteUrl is not empty %}<a href="{{ mannschaftsseiteUrl }}">{% endif %}
+        {{ liga.name }}{{ saison.name }}, {{ mannschaft.name -}}
+        {% if mannschaftsseiteUrl is not empty %}</a>{% endif -%}
+        </h1>
+    {%  endblock %}
+
+    {%  block spieler_bild %}
+        {{ spielerbild }}
+    {% endblock %}
 
      {# <pre>{{ spieler|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>  #}
 
-    {# <h2>Spiele von {{ member.firstname }} {{ member.lastname }}</h2> #}
-    <table class="table table-small">
-        <thead>
-        <tr>
-            {# <th>Liga</th> #}
-            <th>Spieltag</th>
-            <th>Spiel Nr.</th>
-            <th>Heim</th>
-            <th>Auswärts</th>
-            <th>Heim</th>
-            <th>Auswärts</th>
-            <th>Ergebnis</th>
-        </tr>
-        </thead>
-        <tbody>
-        {%  for spiel in spiele %}
-            {# <pre>{{ spiel|json_encode(constant('JSON_PRETTY_PRINT'))}}</pre> #}
-            <tr>
-                {# <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td> #}
-                <td>{{ spiel.spiel_tag }}</td>
-                <td>{{ spiel.slot }}</td>
-                <td>{{ spiel.mannschaft_home_name }}</td><td>{{ spiel.mannschaft_away_name }}</td>
-                {# Spielernamen ggf. anonymisiert, falls das im zugehörigen Mitglied so hinterlegt ist #}
-                <td>
-                    {% if spiel.home == spielerid %}
-                        {{ spielername }} {# ist ggf. bereits anonymisiert #}
-                    {% else %}
-                        {{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
-                    {% endif %}
-                    {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
-                        und
-                        {% if spiel.home2 == spielerid %}
-                            {{ spielername }} {# ist ggf. bereits anonymisiert #}
-                        {% else %}
-                            {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
-                        {% endif %}
-                    {% endif %}
-                </td>
-                <td>
-                    {%  if spiel.away == spielerid %}
-                        {{ spielername }} {# ist ggf. bereits anonymisiert #}
-                    {% else %}
-                        {{ spiel.member_away_firstname }} {{ spiel.member_away_lastname }}
-                    {% endif %}
-                    {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
-                        und
-                        {%  if spiel.away2 == spielerid %}
-                            {{ spielername }} {# ist ggf. bereits anonymisiert #}
-                        {% else %}
-                            {{ spiel.member_away2_firstname }} {{ spiel.member_away2_lastname }}
-                        {% endif %}
-                    {% endif %}
-                </td>
-                <td>
-                    {{ spiel.score_home }} : {{ spiel.score_away }}
-                </td>
-            </tr>
-        {%  endfor %}
-        </tbody>
-    </table>
+    {% block spieler_spiele %}
+        {% if spiele is empty %}
+            {% block keine_spiele %}hat bisher noch keine Spiele gemacht.{% endblock %}
+        {% else %}
+            {%  block spiele_tabelle %}
+                {# <h2>Spiele von {{ member.firstname }} {{ member.lastname }}</h2> #}
+                <table class="table table-small">
+                    <thead>
+                        <tr>
+                            {# <th>Liga</th> #}
+                            <th>Spieltag</th>
+                            <th>Spiel</th>
+                            <th>Heim</th>
+                            <th>Auswärts</th>
+                            <th>Heim</th>
+                            <th>Auswärts</th>
+                            <th>Ergebnis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {%  for spiel in spiele %}
+                            {# <pre>{{ spiel|json_encode(constant('JSON_PRETTY_PRINT'))}}</pre> #}
+                            <tr>
+                                {# <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td> #}
+                                <td>{{ spiel.spiel_tag }}</td>
+                                <td>{{ spiel.slot }}</td>
+                                <td>{{ spiel.mannschaft_home_name }}</td><td>{{ spiel.mannschaft_away_name }}</td>
+                                {# Spielernamen ggf. anonymisiert, falls das im zugehörigen Mitglied so hinterlegt ist #}
+                                <td>
+                                    {% if spiel.score_home > spiel.score_away %}
+                                    <span class="winner">
+                                        {% else %}
+                                        <span class="loser">
+                                            {% endif %}
+                                            {% if spiel.home == spielerid %}
+                                                {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                                            {% else %}
+                                                {{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
+                                            {% endif %}
+                                            {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
+                                                <br>
+                                                {% if spiel.home2 == spielerid %}
+                                                    {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                                                {% else %}
+                                                    {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
+                                                {% endif %}
+                                            {% endif %}
+                                            {% if spiel.score_home > spiel.score_away %}
+                                        </span>
+                                        {% endif %}
+                                </td>
+                                <td>
+                                    {% if spiel.score_away > spiel.score_home %}
+                                    <span class="winner">
+                                        {% else %}
+                                        <span class="loser">
+                                            {% endif %}
+                                            {%  if spiel.away == spielerid %}
+                                                {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                                            {% else %}
+                                                {{ spiel.member_away_firstname }} {{ spiel.member_away_lastname }}
+                                            {% endif %}
+                                            {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
+                                                <br>
+                                                {%  if spiel.away2 == spielerid %}
+                                                    {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                                                {% else %}
+                                                    {{ spiel.member_away2_firstname }} {{ spiel.member_away2_lastname }}
+                                                {% endif %}
+                                            {% endif %}
+                                            {% if spiel.score_away > spiel.score_home %}
+                                        </span>
+                                        {% endif %}
+                                </td>
+                                <td>
+                                    {{ spiel.score_home }} : {{ spiel.score_away }}
+                                </td>
+                            </tr>
+                        {%  endfor %}
+                    </tbody>
+                </table>
+            {% endblock spiele_tabelle %}
+        {% endif %}{# if spiele is empty #}
+    {% endblock spieler_spiele %}
+
+    {%  block css %}
+        <style nonce="{{ csp_nonce('style-src') }}">
+            .winner { font-weight: bold }
+            .loser { font-weight: inherit }
+        </style>
+    {% endblock %}
 
 {% endblock %}
 
