@@ -110,6 +110,7 @@ class SpielerprofilreaderController extends AbstractFrontendModuleController
             'gender' => $member->gender,
         ];
         $template->spiele = $this->getSpieleForSpieler($spieler, $liga);
+        $template->mannschaftsseiteUrl = $mannschaft->getTeamPageLink();
     }
 
     protected function getSpieleForSpieler(SpielerModel $spieler, LigaModel $liga): array
