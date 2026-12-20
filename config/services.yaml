@@ -91,10 +91,7 @@ services:
 
     Fiedsch\Ligaverwaltung\Controller\ContentElement\MannschaftslisteController: ~
     Fiedsch\Ligaverwaltung\Controller\ContentElement\SpielberichtController: ~
-    Fiedsch\Ligaverwaltung\Controller\ContentElement\SpielerlisteController:
-        arguments:
-            - '@contao.routing.content_url_generator'
-
+    Fiedsch\Ligaverwaltung\Controller\ContentElement\SpielerlisteController: ~
     Fiedsch\Ligaverwaltung\Controller\ContentElement\MannschaftenuebersichtController: ~
     Fiedsch\Ligaverwaltung\Controller\ContentElement\SpielortinfoController: ~
     Fiedsch\Ligaverwaltung\Controller\ContentElement\SpielortseiteController: ~

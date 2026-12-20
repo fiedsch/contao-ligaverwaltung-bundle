@@ -24,13 +24,9 @@ use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Model\SpielerModel;
 use Contao\FilesModel;
 use Contao\StringUtil;
-use Contao\Config;
-use Contao\PageModel;
 use Fiedsch\Ligaverwaltung\Trait\TlModeTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Contao\CoreBundle\Routing\ContentUrlGenerator;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Exception;
 use function Symfony\Component\String\u;
 
@@ -41,10 +37,6 @@ use function Symfony\Component\String\u;
 )]
 class SpielerlisteController extends AbstractContentElementController
 {
-    public function __construct(private readonly ContentUrlGenerator $contentUrlGenerator)
-    {
-    }
-
     use TlModeTrait;
 
     /**
@@ -84,14 +76,6 @@ class SpielerlisteController extends AbstractContentElementController
 
         if (!$allespieler) {
             $allespieler = [];
-        }
-
-        $spielerprofilpageUrl = '';
-        $spielerprofilpageId = Config::get('spielerprofilpage');
-        if ($spielerprofilpageId) {
-            $spielerprofilpage = PageModel::findById($spielerprofilpageId);
-            $url = $this->contentUrlGenerator->generate($spielerprofilpage, [], UrlGeneratorInterface::ABSOLUTE_PATH);
-            $spielerprofilpageUrl = UrlHelper::asFolderUrl($url, 'id', $spielerprofilpage->urlSuffix);
         }
 
         $listitems = [];
@@ -134,7 +118,7 @@ class SpielerlisteController extends AbstractContentElementController
             ];
         }
 
-        $template->spielerprofilpageUrl = $spielerprofilpageUrl;
+        $template->spielerprofilpageUrl = $spieler->getSpielerprofilPageLink();
         $template->mannschaft = $model->mannschaft;
         $template->listitems = $listitems;
         $template->showdetails = $model->showdetails;

@@ -19,6 +19,8 @@ use Contao\Model;
 use Contao\Model\Collection;
 use Contao\StringUtil;
 use Fiedsch\Ligaverwaltung\Helper\DCAHelper;
+use Contao\Config;
+use Contao\PageModel;
 use Exception;
 
 /**
@@ -66,7 +68,7 @@ class SpielerModel extends Model
     /**
      * Get the full name (lastname, firstname) for a member.
      */
-    public static function getFullNameFor(MemberModel $member = null): string
+    public static function getFullNameFor(?MemberModel $member = null): string
     {
         if ($member) {
             return DCAHelper::makeSpielerName($member, true);
@@ -175,5 +177,23 @@ class SpielerModel extends Model
         );
 
         return $kontaktdaten;
+    }
+
+    public function getSpielerprofilPageLink(): string
+    {
+        $spielerprofilpageId = Config::get('spielerprofilpage');
+        $spielerprofilpage = PageModel::findById($spielerprofilpageId);
+
+        if (!$spielerprofilpage) {
+            return '';
+        }
+
+        if (Config::get('folderUrl')) {
+            $url = $spielerprofilpage->getFrontendUrl('/id/'.$this->id);
+        } else {
+            $url = $spielerprofilpage->getFrontendUrl('?id='.$this->id);
+        }
+
+        return $url;
     }
 }
