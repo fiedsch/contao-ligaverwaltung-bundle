@@ -786,9 +786,7 @@ class DCAHelper
             $liga = $mannschaft->getRelated('liga');
             $saison = null;
 
-            if ($liga) {
-                $saison = $liga->getRelated('saison');
-            }
+            $saison = $liga?->getRelated('saison');
             $result[$mannschaft->id] = sprintf('%s (%s %s)',
                 $mannschaft->name,
                 $liga ? $liga->name : 'keine Liga :-(',
@@ -947,7 +945,7 @@ class DCAHelper
      * Eine Funktion, die bestimmt, ob wir "Nachname, Vorname" oder "Vorname Nachname"
      * haben wollen.
      */
-    public static function makeSpielerName(MemberModel|Result $member = null, bool $doNotAnonymize = false): string
+    public static function makeSpielerName(MemberModel|Result|null $member = null, bool $doNotAnonymize = false): string
     {
         return self::makeSpielerNameFromParts(
             $member?->firstname ?? '-',

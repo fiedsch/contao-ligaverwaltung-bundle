@@ -51,6 +51,9 @@ readonly class BegegnungDataEntryForm
         return $this->twig->render($template, ['app_data' => $appData]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getData(BegegnungModel $begegnungModel): array
     {
         $appData = $begegnungModel->{DataEntrySaver::KEY_APP_DATA};

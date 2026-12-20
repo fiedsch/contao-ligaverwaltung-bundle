@@ -43,11 +43,11 @@
                         <tr>
                             {% block playername %}
                                 <td>
-                                {% if spielerprofilpageUrl is not empty %}
-                                    <a href="{{ spielerprofilpageUrl }}?id={{ listitem.spieler.id }}">
+                                {% if listitem.spielerprofilpageUrl is not empty %}
+                                    <a href="{{ listitem.spielerprofilpageUrl }}">
                                 {% endif %}
                                 {% if listitem.member.anonymize %}{{ constant('\Fiedsch\\Ligaverwaltung\\Model\\SpielerModel::ANONYM_LABEL') }}{%  else %}{{ listitem.member.firstname }} {{ listitem.member.lastname }}{% endif %}
-                                {% if spielerprofilpageUrl is not empty %}
+                                {% if listitem.spielerprofilpageUrl is not empty %}
                                     </a>
                                 {% endif %}
                                 </td>{% endblock %}

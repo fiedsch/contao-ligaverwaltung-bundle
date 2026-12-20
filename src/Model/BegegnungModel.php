@@ -47,6 +47,7 @@ use function count;
  * @property string $begegnung_data
  *
  * @method static BegegnungModel|null findById($id, array $opt=array())
+ * @method static LigaModel getRelated($strKey, array $arrOptions = array())
  */
 class BegegnungModel extends Model
 {

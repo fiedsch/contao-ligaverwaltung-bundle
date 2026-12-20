@@ -107,7 +107,6 @@ class SpielerAbzugCommand extends Command implements FrameworkAwareInterface
                     );
                     if ($spieler) {
                         foreach ($spieler as $s) {
-                            /** @var MemberModel $member */
                             $member = $s->getRelated('member_id');
                             if (null === $member) {
                                 continue;

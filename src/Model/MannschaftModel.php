@@ -37,6 +37,7 @@ use Exception;
  *
  * @method static MannschaftModel|null findById($id, array $opt=array())
  * @method static Collection<MannschaftModel>|MannschaftModel|null findByLiga($id, array $opt=array())
+ * @method static LigaModel getRelated($strKey, array $arrOptions = array())
  */
 class MannschaftModel extends Model
 {

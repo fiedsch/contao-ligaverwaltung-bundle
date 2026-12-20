@@ -139,6 +139,7 @@ class DataEntrySaver
      *              ... alle Spiele der Begegnung
      *       ]
      * ]
+     * @throws Exception
      */
     protected static function updateTeamData(int $begegnungId, string $homeaway, array &$data): void
     {
@@ -270,6 +271,9 @@ class DataEntrySaver
         }
     }
 
+    /**
+     * @throws Exception
+     */
     protected static function getAvailablePlayersData(MannschaftModel $mannschaftModel): array
     {
         $spielerModel = SpielerModel::findBy(['pid=?', 'tl_spieler.active=?'], [$mannschaftModel->id, 1]);

@@ -102,7 +102,7 @@ readonly class IcalController
             $ligaid,
             $mannschaftid > 0 ? $mannschaftid : 'alle'
         );
-        $iCalendarComponent = (new CalendarFactory())->createCalendar($vCalendar);
+        $iCalendarComponent = new CalendarFactory()->createCalendar($vCalendar);
         $response = new Response((string)$iCalendarComponent);
         $response->headers->add(['Content-Type' => 'text/calendar; charset=utf-8']);
         $response->headers->add(['Content-Disposition' => "attachment; filename=\"$calendarName\""]);

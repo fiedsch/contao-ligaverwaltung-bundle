@@ -20,9 +20,11 @@ use Fiedsch\Ligaverwaltung\Model\BegegnungModel;
 use Fiedsch\Ligaverwaltung\Model\LigaModel;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Model\SpielerModel;
+use Exception;
 
-class LigaVerwaltungHelper
+readonly class LigaVerwaltungHelper
 {
+    /** @noinspection PhpPropertyOnlyWrittenInspection */
     public function __construct(private Connection $connection)
     {
     }
@@ -30,6 +32,7 @@ class LigaVerwaltungHelper
     /**
      * Darf ein angemeldetes Mitglied die Begegnung mit der angegebenen ID bearbeiten?
      * TODO: ja, wenn es in der Heim- oder der Gastmannschaft der Begegnung spielt
+     * @noinspection PhpPossiblePolymorphicInvocationInspection
      */
     public function memberCanEdit(?MemberModel $member, int $begegnungId): bool
     {
@@ -45,8 +48,10 @@ class LigaVerwaltungHelper
         $awayPlayers = SpielerModel::findBy('pid', $begegnung->away);
         $allPlayers = [...$homePlayers, ...$awayPlayers];
 
+        /** @noinspection PhpParamsInspection $allPlayers is an array potentially containing \Contao\Collections of \Contao\Models -- but \Contao\Collection implements ArrayAccess so we should be fine here */
         return in_array($member->id,
                 array_map(fn($el) => $el->member_id,
+                    /** @var SpielerModel $el */
                     array_filter($allPlayers, fn($el) => $el->active)
                 )
             )

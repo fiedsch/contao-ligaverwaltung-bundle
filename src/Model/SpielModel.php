@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 namespace Fiedsch\Ligaverwaltung\Model;
 
-use Contao\MemberModel;
 use Contao\Model;
 use Contao\Model\Collection;
 

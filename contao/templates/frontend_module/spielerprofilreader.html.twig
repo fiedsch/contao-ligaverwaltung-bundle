@@ -84,50 +84,38 @@
                                 <td>{{ spiel.mannschaft_home_name }}</td><td>{{ spiel.mannschaft_away_name }}</td>
                                 {# Spielernamen ggf. anonymisiert, falls das im zugehörigen Mitglied so hinterlegt ist #}
                                 <td>
-                                    {% if spiel.score_home > spiel.score_away %}
-                                    <span class="winner">
+                                    <span class="{{ spiel.score_home > spiel.score_away ? 'winner' : 'loser' }}">
+                                        {% if spiel.home == spielerid %}
+                                            {{ spielername }} {# ist ggf. bereits anonymisiert #}
                                         {% else %}
-                                        <span class="loser">
-                                            {% endif %}
-                                            {% if spiel.home == spielerid %}
-                                                {{ spielername }} {# ist ggf. bereits anonymisiert #}
-                                            {% else %}
-                                                {{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
-                                            {% endif %}
-                                            {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
-                                                <br>
-                                                {% if spiel.home2 == spielerid %}
-                                                    {{ spielername }} {# ist ggf. bereits anonymisiert #}
-                                                {% else %}
-                                                    {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
-                                                {% endif %}
-                                            {% endif %}
-                                            {% if spiel.score_home > spiel.score_away %}
-                                        </span>
+                                            {{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
                                         {% endif %}
+                                        {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
+                                            <br>
+                                            {% if spiel.home2 == spielerid %}
+                                                    {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                                            {% else %}
+                                                {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
+                                            {% endif %}
+                                        {% endif %}
+                                    </span>
                                 </td>
                                 <td>
-                                    {% if spiel.score_away > spiel.score_home %}
-                                    <span class="winner">
+                                    <span class="{{ spiel.score_away > spiel.score_home ? 'winner' : 'loser' }}">
+                                        {%  if spiel.away == spielerid %}
+                                            {{ spielername }} {# ist ggf. bereits anonymisiert #}
                                         {% else %}
-                                        <span class="loser">
-                                            {% endif %}
-                                            {%  if spiel.away == spielerid %}
+                                            {{ spiel.member_away_firstname }} {{ spiel.member_away_lastname }}
+                                        {% endif %}
+                                        {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
+                                            <br>
+                                            {%  if spiel.away2 == spielerid %}
                                                 {{ spielername }} {# ist ggf. bereits anonymisiert #}
                                             {% else %}
-                                                {{ spiel.member_away_firstname }} {{ spiel.member_away_lastname }}
+                                                {{ spiel.member_away2_firstname }} {{ spiel.member_away2_lastname }}
                                             {% endif %}
-                                            {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
-                                                <br>
-                                                {%  if spiel.away2 == spielerid %}
-                                                    {{ spielername }} {# ist ggf. bereits anonymisiert #}
-                                                {% else %}
-                                                    {{ spiel.member_away2_firstname }} {{ spiel.member_away2_lastname }}
-                                                {% endif %}
-                                            {% endif %}
-                                            {% if spiel.score_away > spiel.score_home %}
-                                        </span>
                                         {% endif %}
+                                    </span>
                                 </td>
                                 <td>
                                     {{ spiel.score_home }} : {{ spiel.score_away }}

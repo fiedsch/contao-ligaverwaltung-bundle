@@ -111,6 +111,9 @@ class SpielberichtErfassungController extends AbstractFrontendModuleController
         $template->app_data = $app_data;
     }
 
+    /**
+     * @throws Exception
+     */
     protected function handlePostData(Request $request): void
     {
         $data = $request->request->all();

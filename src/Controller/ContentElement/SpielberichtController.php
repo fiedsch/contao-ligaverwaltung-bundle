@@ -107,7 +107,6 @@ class SpielberichtController extends AbstractContentElementController
             // Einzel (und erster Spieler Doppel)
             /** @var SpielerModel $home */
             if ($home = $spiel->getRelated('home')) {
-                /** @var MemberModel $member */
                 $member = $home->getRelated('member_id');
                 $homeplayer = sprintf('(%s) %s', $playerMap['home'][$spiel->home]['position'] ?? '-', DCAHelper::makeSpielerName($member));
             } else {
@@ -115,7 +114,6 @@ class SpielberichtController extends AbstractContentElementController
             }
             /** @var SpielerModel $away */
             if ($away = $spiel->getRelated('away')) {
-                /** @var MemberModel $member */
                 $member = $away->getRelated('member_id');
                 $awayplayer = sprintf('(%s) %s', $playerMap['away'][$spiel->away]['position'] ?? '-', DCAHelper::makeSpielerName($member));
             } else {
@@ -126,7 +124,6 @@ class SpielberichtController extends AbstractContentElementController
                 // Doppel (zweiter Spieler)
                 /** @var SpielerModel $home */
                 if ($home = $spiel->getRelated('home2')) {
-                    /** @var MemberModel $member */
                     $member = $home->getRelated('member_id');
                     $homeplayer .= '/'.sprintf('(%s) %s',  $playerMap['home'][$spiel->home2]['position'] ?? '-', DCAHelper::makeSpielerName($member));
                 } else {
@@ -134,7 +131,6 @@ class SpielberichtController extends AbstractContentElementController
                 }
                 /** @var SpielerModel $away */
                 if ($away = $spiel->getRelated('away2')) {
-                    /** @var MemberModel $member */
                     $member = $away->getRelated('member_id');
                     $awayplayer .= '/'.sprintf('(%s) %s', $playerMap['away'][$spiel->away2]['position'] ?? '-', DCAHelper::makeSpielerName($member));
                 } else {

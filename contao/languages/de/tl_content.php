@@ -12,7 +12,9 @@ declare(strict_types=1);
  * @license https://opensource.org/licenses/MIT
  */
 
-\Contao\System::loadLanguageFile('modules', 'de');
+use Contao\System;
+
+System::loadLanguageFile('modules', 'de');
 
 $GLOBALS['TL_LANG']['tl_content']['config_legend'] = 'Konfiguration';
 $GLOBALS['TL_LANG']['tl_content']['auswahl_legend'] = 'Auswahl';

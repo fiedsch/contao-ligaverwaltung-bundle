@@ -29,6 +29,7 @@ use Fiedsch\Ligaverwaltung\Model\SpielerModel;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception as DBALException;
 use Exception;
 
 #[AsFrontendModule(
@@ -42,7 +43,7 @@ class SpielerprofilreaderController extends AbstractFrontendModuleController
     }
 
     /**
-     * @throws Exception
+     * @throws DBALException
      */
     protected function getResponse(FragmentTemplate $template, ModuleModel $model, Request $request): Response
     {
@@ -52,7 +53,7 @@ class SpielerprofilreaderController extends AbstractFrontendModuleController
     }
 
     /**
-     * @throws Exception
+     * @throws DBALException
      */
     private function setData(FragmentTemplate $template, ModuleModel $model, Request $request): void
     {
@@ -113,6 +114,9 @@ class SpielerprofilreaderController extends AbstractFrontendModuleController
         $template->mannschaftsseiteUrl = $mannschaft->getTeamPageLink();
     }
 
+    /**
+     * @throws DBALException
+     */
     protected function getSpieleForSpieler(SpielerModel $spieler, LigaModel $liga): array
     {
         $sql = <<<SQL

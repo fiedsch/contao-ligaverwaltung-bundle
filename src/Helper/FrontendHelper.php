@@ -18,10 +18,10 @@ use Contao\FrontendUser;
 use Contao\MemberModel;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-class FrontendHelper
+readonly class FrontendHelper
 {
     public function __construct(
-        private readonly TokenStorageInterface $tokenStorage
+        private TokenStorageInterface $tokenStorage
     )
     {
     }

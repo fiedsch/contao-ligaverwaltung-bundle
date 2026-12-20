@@ -33,9 +33,13 @@ use Exception;
  * @property bool   $ersatzspieler
  * @property bool   $jugendlich
  * @property bool   $haspaid
- *
  * @method static SpielerModel|null findById($id, array $opt = [])
  * @method static Collection<SpielerModel>|SpielerModel|null findByPid($id, array $opt = [])
+ * @method static MemberModel|MannschaftModel getRelated($strKey, array $arrOptions = array())
+  * @phpstan-method (
+ *      $strKey is 'member_id' ? MemberModel :
+ *      ($strKey is 'pid' ? MannschaftModel)
+ *  ) getRelated(string $strKey, array $arrOptions = [])
  */
 class SpielerModel extends Model
 {
@@ -56,7 +60,6 @@ class SpielerModel extends Model
         $spieler = self::findById($id);
 
         if ($spieler) {
-            /** @var MemberModel $member */
             $member = $spieler->getRelated('member_id');
 
             return self::getFullNameFor($member);
@@ -84,16 +87,13 @@ class SpielerModel extends Model
      */
     public function getFullName(): string
     {
-        /** @var MemberModel $member */
         $member = $this->getRelated('member_id');
         $membername = self::getFullNameFor($member);
 
-        /** @var MannschaftModel $mannschaft */
         $mannschaft = $this->getRelated('pid');
 
         if ($mannschaft) {
             $mannschaftsname = $mannschaft->name;
-            /** @var LigaModel $liga */
             $liga = $mannschaft->getRelated('liga');
 
             if ($liga) {
@@ -119,7 +119,6 @@ class SpielerModel extends Model
     public function getNameAndMannschaft(): string
     {
         $result = self::getName();
-        /** @var MannschaftModel $mannschaft */
         $mannschaft = $this->getRelated('pid');
 
         if ($mannschaft) {
@@ -136,7 +135,6 @@ class SpielerModel extends Model
      */
     public function getName(): string
     {
-        /** @var MemberModel $member */
         $member = $this->getRelated('member_id');
 
         return self::getFullNameFor($member);
@@ -147,7 +145,6 @@ class SpielerModel extends Model
      */
     public function getTcDetails(): array
     {
-        /** @var MemberModel $member */
         $member = $this->getRelated('member_id');
 
         $kontaktdaten = [

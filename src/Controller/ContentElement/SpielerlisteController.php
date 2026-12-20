@@ -19,7 +19,6 @@ use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Fiedsch\Ligaverwaltung\Helper\DCAHelper;
-use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Model\SpielerModel;
 use Contao\FilesModel;
@@ -115,10 +114,10 @@ class SpielerlisteController extends AbstractContentElementController
                 'meta' => join(', ', $metaInformationOnPlayer),
                 'position' => join(', ', $positionOfPlayer),
                 'isTC' => $spieler->teamcaptain || $spieler->co_teamcaptain,
+                'spielerprofilpageUrl' => $spieler->getSpielerprofilPageLink(),
             ];
         }
 
-        $template->spielerprofilpageUrl = $spieler->getSpielerprofilPageLink();
         $template->mannschaft = $model->mannschaft;
         $template->listitems = $listitems;
         $template->showdetails = $model->showdetails;

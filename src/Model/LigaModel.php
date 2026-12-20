@@ -27,6 +27,7 @@ use Contao\Model;
  * @property string $rechnungsbetrag_aufsteller
  *
  * @method static LigaModel|null findById($id, array $opt=array())
+ * @method static VerbandModel getRelated($strKey, array $arrOptions = array())
  */
 class LigaModel extends Model
 {

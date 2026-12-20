@@ -6,9 +6,11 @@ use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
 use Contao\Input;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception as DBALException;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Exception;
 
-class MemberCallbacks
+readonly class MemberCallbacks
 {
     public function __construct(private Connection $connection, private RequestStack $requestStack)
     {
@@ -16,6 +18,9 @@ class MemberCallbacks
 
     /*
      * Panelerweitern (Dropdown für unsere Suche in externer Datenbanktabelle tl_mannschaft hinzufügen)
+     */
+    /**
+     * @throws DBALException
      */
     #[AsCallback(table: 'tl_member', target: 'list.sorting.panel_callback.foreign_filter')]
     public function listSortingPanelCallback(DataContainer $dc): string
@@ -52,7 +57,9 @@ class MemberCallbacks
     }
 
 
-
+    /**
+     * @throws DBALException
+     */
     #[AsCallback(table: 'tl_member', target: 'config.onload')]
     public function dcaOnloadCallback(?DataContainer $dc = null): void
     {
@@ -138,6 +145,9 @@ SQL;
         return $foreignFilter;
     }
 
+    /**
+     * @throws DBALException
+     */
     protected function getOptionValues(): array
     {
         // Alle aktiven Mannschaften nach Liga und Saison
