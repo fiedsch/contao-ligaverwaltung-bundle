@@ -134,7 +134,7 @@ FROM tl_spiel
 LEFT JOIN tl_begegnung ON (tl_spiel.pid = tl_begegnung.id)
 LEFT JOIN tl_mannschaft as tl_mannschaft_home ON (tl_begegnung.home = tl_mannschaft_home.id)
 LEFT JOIN tl_mannschaft as tl_mannschaft_away ON (tl_begegnung.away = tl_mannschaft_away.id)
-LEFT JOIN tl_Liga ON (tl_begegnung.pid = tl_Liga.id)
+LEFT JOIN tl_liga ON (tl_begegnung.pid = tl_liga.id)
 LEFT JOIN tl_saison ON (tl_liga.saison = tl_saison.id)
 -- Spielerdaten
 LEFT JOIN tl_spieler as tl_spieler_home ON (tl_spieler_home.id = tl_spiel.home)
