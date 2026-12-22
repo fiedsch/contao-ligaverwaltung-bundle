@@ -125,7 +125,7 @@ SELECT
     , tl_begegnung.spiel_tag as spiel_tag, tl_begegnung.home as begegnung_home, tl_begegnung.away as begegnung_away
     , tl_liga.name as liga_name
     , tl_saison.name as saison_name
-    , tl_mannschaft_home.name as mannschaft_home_name, tl_mannschaft_away.name as mannschaft_away_name
+    , tl_mannschaft_home.name as mannschaft_home_name, tl_mannschaft_home.id as mannschaft_home_id, tl_mannschaft_away.name as mannschaft_away_name, tl_mannschaft_away.id as mannschaft_away_id
     , tl_member_home.firstname as member_home_firstname, tl_member_home.lastname as member_home_lastname
     , tl_member_away.firstname as member_away_firstname, tl_member_away.lastname as member_away_lastname
     , tl_member_home2.firstname as member_home2_firstname, tl_member_home2.lastname as member_home2_lastname
