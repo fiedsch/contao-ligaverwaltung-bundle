@@ -89,10 +89,10 @@
                             {# <th>Liga</th> #}
                             <th>Spieltag</th>
                             <th>Spiel</th>
-                            <th>Heim</th>
-                            <th>Auswärts</th>
-                            <th>Heim</th>
-                            <th>Auswärts</th>
+                            {% block mannschaft_home_th %}<th>Heim</th>{% endblock %}
+                            {% block mannschaft_away_th %}<th>Auswärts</th>{% endblock %}
+                            {% block spieler_home_th %}<th>Heim</th>{% endblock %}
+                            {% block spieler_away_th %}<th>Auswärts</th>{% endblock %}
                             <th>Ergebnis</th>
                         </tr>
                     </thead>
@@ -103,25 +103,29 @@
                                 {# <td>{{ spiel.liga_name }} {{ spiel.saison_name }}</td> #}
                                 <td>{{ spiel.spiel_tag }}</td>
                                 <td>{{ spiel.slot }}</td>
-                                <td>{{ spiel.mannschaft_home_name }}</td><td>{{ spiel.mannschaft_away_name }}</td>
-                                {# Spielernamen ggf. anonymisiert, falls das im zugehörigen Mitglied so hinterlegt ist #}
-                                <td>
-                                    <span class="{{ spiel.score_home > spiel.score_away ? 'winner' : 'loser' }}">
-                                        {% if spiel.home == spielerid %}
-                                            {{ spielername }} {# ist ggf. bereits anonymisiert #}
-                                        {% else %}
-                                            {{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
-                                        {% endif %}
-                                        {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
-                                            <br>
-                                            {% if spiel.home2 == spielerid %}
-                                                    {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                                {%  block mannschaft_home_td %}<td>{{ spiel.mannschaft_home_name }}</td>{% endblock %}
+                                {%  block mannschaft_away_td %}<td>{{ spiel.mannschaft_away_name }}</td>{% endblock %}
+                                {% block spieler_home_td %}
+                                    <td>
+                                        {# Spielernamen ggf. anonymisiert, falls das im zugehörigen Mitglied so hinterlegt ist #}
+                                        <span class="{{ spiel.score_home > spiel.score_away ? 'winner' : 'loser' }}">
+                                            {% if spiel.home == spielerid %}
+                                                {{ spielername }} {# ist ggf. bereits anonymisiert #}
                                             {% else %}
-                                                {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
+                                                {{ spiel.member_home_firstname }} {{ spiel.member_home_lastname }}
                                             {% endif %}
-                                        {% endif %}
-                                    </span>
-                                </td>
+                                            {% if spiel.spieltype == constant('Fiedsch\\Ligaverwaltung\\Model\\SpielModel::TYPE_DOPPEL') %}
+                                                <br>
+                                                {% if spiel.home2 == spielerid %}
+                                                    {{ spielername }} {# ist ggf. bereits anonymisiert #}
+                                                {% else %}
+                                                    {{ spiel.member_home2_firstname }} {{ spiel.member_home2_lastname }}
+                                                {% endif %}
+                                            {% endif %}
+                                        </span>
+                                    </td>
+                                {% endblock %}
+                                {% block spieler_away_td %}
                                 <td>
                                     <span class="{{ spiel.score_away > spiel.score_home ? 'winner' : 'loser' }}">
                                         {%  if spiel.away == spielerid %}
@@ -138,7 +142,7 @@
                                             {% endif %}
                                         {% endif %}
                                     </span>
-                                </td>
+                                </td>{% endblock %}
                                 <td>
                                     {{ spiel.score_home }} : {{ spiel.score_away }}
                                 </td>
