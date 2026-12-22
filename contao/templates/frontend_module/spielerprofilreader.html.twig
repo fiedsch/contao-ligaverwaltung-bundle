@@ -1,6 +1,28 @@
 {% extends "@Contao/content_element/_base.html.twig" %}
 {% use "@Contao/component/_figure.html.twig" %}
 
+{#
+  Block-Übersicht für dieses Template:
+  - headline Seitenüberschrift mit Name des Spielers, Mannschaftsname, Liga und Saison
+             (nicht vergessen, die Einstellung tl_member.anonymize nicht zu ignorieren!
+             Siehe dazu die vom Template bereitgestellten Twig Variablen spielername
+             und spielerbild, die bereits passend gesetzt sind)
+
+  - spiele_tabelle Tabelle mit allen Spielen des ausgewählten Spielers
+  - mannschaft_home_th (und mannschaft_away_th) Spaltenüberschrift Heim- (Auswärts) Mannschaft
+  - spieler_home_th (und spieler_away_th) Spaltenüberschrift des Spielers der Heim- (Auswärts) Mannschaft
+  - spieler_home_td (und spieler_away_td) Tabellenspalte mit dem Wert (Spiele der Heim- (Auswärts) Mannschaft)
+  - css CSS für diese Anzeige
+  - ...
+  - block mannschaft_home_td (und block mannschaft_away_td) Name der Mannschaft, ggf. verlinkt:
+      Bsp:
+        {% set mannschaftsseiteUrl = mannschaftsseiteUrl|default('') %}
+        {% block mannschaft_home_td %}<td><a href="{{ mannschaftsseiteUrl }}?id={{ spiel.mannschaft_home_id }} }}">{{ spiel.mannschaft_home_name }}</a></td>{% endblock %}
+        oder (beachte den Stil der URL)
+        {% block mannschaft_home_td %}<td><a href="{{ mannschaftsseiteUrl }}/{{ spiel.mannschaft_home_id }}.html">{{ spiel.mannschaft_home_name }}</a></td>{% endblock %}
+  - block_spieler_home_td (und block_spieler_away_td Name des Spielers (der Heim- bzw. Auswärtsmannschaft)
+#}
+
 {% block content %}
 
     {% set placeholderImage = placeholderImage|default('files/assets/site/images/Darts_Logo.svg') %}
