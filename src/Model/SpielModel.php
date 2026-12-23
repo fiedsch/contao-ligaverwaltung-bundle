@@ -22,7 +22,7 @@ use Contao\Model\Collection;
  * @property int    $pid
  * @property int    $tstamp
  * @property int    $slot
- * @property string $spieltype
+ * @property int|string $spieltype
  * @property int    $home
  * @property int    $home2
  * @property int    $away

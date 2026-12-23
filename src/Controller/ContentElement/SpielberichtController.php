@@ -119,7 +119,6 @@ class SpielberichtController extends AbstractContentElementController
             } else {
                 $awayplayer = '-';
             }
-
             if (SpielModel::TYPE_DOPPEL === (string)$spiel->spieltype) {
                 // Doppel (zweiter Spieler)
                 /** @var SpielerModel $home */
