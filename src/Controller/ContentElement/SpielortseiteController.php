@@ -22,6 +22,7 @@ use Contao\CoreBundle\Routing\ResponseContext\HtmlHeadBag\HtmlHeadBag;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\StringUtil;
 use Contao\System;
+use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\LigaModel;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Model\SaisonModel;
@@ -88,7 +89,7 @@ class SpielortseiteController extends AbstractContentElementController
                 $ligen_lookup[$liga?->id ?? 0] = $liga;
 
                 $result[$saison][] = [
-                    'link' => $mannschaft->getTeamPageLink(),
+                    'link' => UrlHelper::getPageLink(UrlHelper::TEAMPAGE_SETTINGS_KEY, $mannschaft->id),
                     'name' => $mannschaft->getShortName(),
                     'liga' => $ligen_lookup[$mannschaft->liga]?->name,
                     'saison' => $saison_lookup[$liga->saison] ?? '',

@@ -17,8 +17,10 @@ namespace Fiedsch\Ligaverwaltung\Controller\ContentElement;
 use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
+use Contao\CoreBundle\Exception\PageNotFoundException;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Fiedsch\Ligaverwaltung\Helper\DCAHelper;
+use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Model\SpielerModel;
 use Contao\FilesModel;
@@ -40,6 +42,7 @@ class SpielerlisteController extends AbstractContentElementController
 
     /**
      * @throws Exception
+     * @throws PageNotFoundException
      */
     public function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
@@ -114,7 +117,7 @@ class SpielerlisteController extends AbstractContentElementController
                 'meta' => join(', ', $metaInformationOnPlayer),
                 'position' => join(', ', $positionOfPlayer),
                 'isTC' => $spieler->teamcaptain || $spieler->co_teamcaptain,
-                'spielerprofilpageUrl' => $spieler->getSpielerprofilPageLink(),
+                'spielerprofilpageUrl' => UrlHelper::getPageLink(UrlHelper::SPIELERPROFIL_PAGE_KEY, $spieler->id),
             ];
         }
 

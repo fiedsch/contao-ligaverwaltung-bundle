@@ -22,6 +22,7 @@ use Contao\MemberModel;
 use Contao\ModuleModel;
 use Contao\Input;
 use Contao\CoreBundle\Exception\PageNotFoundException;
+use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\LigaModel;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Model\SaisonModel;
@@ -111,7 +112,7 @@ class SpielerprofilreaderController extends AbstractFrontendModuleController
             'gender' => $member->gender,
         ];
         $template->spiele = $this->getSpieleForSpieler($spieler, $liga);
-        $template->mannschaftsseiteUrl = $mannschaft->getTeamPageLink();
+        $template->mannschaftsseiteUrl = UrlHelper::getPageLink(UrlHelper::TEAMPAGE_SETTINGS_KEY, $mannschaft->id);
     }
 
     /**

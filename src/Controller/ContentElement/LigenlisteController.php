@@ -23,6 +23,7 @@ use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\Model\Collection;
 use Contao\PageModel;
 use Contao\StringUtil;
+use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\LigaModel;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Trait\TlModeTrait;
@@ -103,7 +104,7 @@ class LigenlisteController extends AbstractContentElementController
             $temp = [];
             /** @var Collection $mannschaften */
             foreach ($mannschaften ?? [] as $mannschaft) {
-                if ($teampage = PageModel::findById(Config::get('teampage') ?? -1)) {
+                if ($teampage = PageModel::findById(Config::get(UrlHelper::TEAMPAGE_SETTINGS_KEY) ?? -1)) {
                     $temp[] = sprintf("<a href='%s'>%s</a>",
                         $this->contentUrlGenerator->generate($teampage, ['id' => $mannschaft->id], UrlGeneratorInterface::ABSOLUTE_PATH),
                         $mannschaft->name

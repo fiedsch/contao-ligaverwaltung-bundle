@@ -105,12 +105,12 @@ class MannschaftModel extends Model
      *
      * @return string
      * @throws ExceptionInterface
-     * @deprecated do not generate HTML which forces us to use |raw in templates. Use self::getTeamPageLink()
+     * @deprecated do not generate HTML which forces us to use |raw in templates.
      *
      */
     public function getLinkedName(): string
     {
-        $teampageId = Config::get('teampage');
+        $teampageId = Config::get(UrlHelper::TEAMPAGE_SETTINGS_KEY);
 
         $mannschaftsName = $this->name;
         if (!$this->active) {
@@ -140,24 +140,6 @@ class MannschaftModel extends Model
         }
 
         return $result;
-    }
-
-    public function getTeamPageLink(): string
-    {
-        $teampageId = Config::get('teampage');
-        $teampage = PageModel::findById($teampageId);
-
-        if (!$teampage) {
-            return '';
-        }
-
-        if (Config::get('folderUrl')) {
-            $url = $teampage->getFrontendUrl('/id/'.$this->id);
-        } else {
-            $url = $teampage->getFrontendUrl('?id='.$this->id);
-        }
-
-        return $url;
     }
 
     public function isActive(): bool

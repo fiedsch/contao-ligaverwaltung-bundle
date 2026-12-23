@@ -20,6 +20,7 @@ use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\StringUtil;
+use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\LigaModel;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Model\SaisonModel;
@@ -110,7 +111,7 @@ class MannschaftenuebersichtController extends AbstractContentElementController
                 $spielort = $mannschaft->getRelated('spielort');
                 $ligenDetails[$liga['id']][] = [
                     'mannschaft' => $mannschaft->getShortName(),
-                    'mannschaftlink' => $mannschaft->getTeamPageLink(),
+                    'mannschaftlink' => UrlHelper::getPageLink(UrlHelper::TEAMPAGE_SETTINGS_KEY, $mannschaft->id),
                     'tc' => $tcs,
                     'spielort' => [
                         'name' => $spielort->name,

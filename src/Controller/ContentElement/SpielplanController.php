@@ -25,6 +25,7 @@ use Contao\PageModel;
 use Contao\StringUtil;
 use Contao\System;
 use Fiedsch\Ligaverwaltung\Helper\DCAHelper;
+use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\BegegnungModel;
 use Fiedsch\Ligaverwaltung\Model\LigaModel;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
@@ -174,7 +175,7 @@ class SpielplanController extends AbstractContentElementController
             $spiel = [
                 'home' => [
                     'name' => $home?->name,
-                    'link' => $home?->getTeamPageLink(),
+                    'link' => UrlHelper::getPageLink(UrlHelper::TEAMPAGE_SETTINGS_KEY, $home?->id),
                     'score' => $begegnung->getScoreHome(),
                     'legs' => $begegnung->getLegsHome(),
                     'noshow' => $begegnung->isNoShowHome(),
@@ -182,7 +183,7 @@ class SpielplanController extends AbstractContentElementController
                 ],
                 'away' => [
                     'name' => $away?->name,
-                    'link' => $away?->getTeamPageLink(),
+                    'link' => UrlHelper::getPageLink(UrlHelper::TEAMPAGE_SETTINGS_KEY, $away?->id),
                     'score' => $begegnung->getScoreAway(),
                     'legs' => $begegnung->getLegsAway(),
                     'noshow' => $begegnung->isNoShowAway(),

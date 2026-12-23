@@ -19,6 +19,7 @@ use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Fiedsch\Ligaverwaltung\Helper\DCAHelper;
+use Fiedsch\Ligaverwaltung\Helper\UrlHelper;
 use Fiedsch\Ligaverwaltung\Model\LigaModel;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
 use Fiedsch\Ligaverwaltung\Trait\TlModeTrait;
@@ -82,7 +83,7 @@ class MannschaftslisteController extends AbstractContentElementController
             if ($mannschaft->active) {
                 $listitems[] = [
                     'name' => $mannschaft->getShortName(),
-                    'url' => $mannschaft->getTeamPageLink()
+                    'url' => UrlHelper::getPageLink(UrlHelper::TEAMPAGE_SETTINGS_KEY, $mannschaft->id)
                 ];
             }
         }
