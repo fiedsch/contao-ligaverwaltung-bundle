@@ -35,7 +35,8 @@ class UrlHelper
     }
 
     /**
-     * @throws PageNotFoundException
+     * @return string the url to the page configured in the setting or an empty String, if the is no such setting
+     * @throws PageNotFoundException if we can't determinte the url and $settingMustBeAvailable is set to true
      */
     public static function getPageLink(string $settingsKey, string|int|null $id = null, bool $settingMustBeAvailable = false): string
     {
@@ -44,11 +45,15 @@ class UrlHelper
             throw new PageNotFoundException("Missing setting '$settingsKey'!");
         }
         $page = PageModel::findById($pageId);
-        if (!$page) {
+        if (!$page && $settingMustBeAvailable) {
             throw new PageNotFoundException("Page for $settingsKey could not be found!");
         }
         if (null === $id && $settingMustBeAvailable) {
             throw new PageNotFoundException("Missing id for '$settingsKey'!");
+        }
+
+        if (!$id || !$page) {
+            return '';
         }
 
         // TODO: Replace deprecated %page->getFrontendUrl() by using $contentUrlGenerator->generate($page, ['id' => $id], UrlGeneratorInterface::ABSOLUTE_PATH);
