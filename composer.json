@@ -19,15 +19,23 @@
     "symfony/string": "^7.4",
     "doctrine/dbal": "^4.3"
   },
+  "require-dev": {
+    "contao/test-case": "^5.7"
+  },
   "autoload": {
     "psr-4": {
       "Fiedsch\\Ligaverwaltung\\": "src/"
     }
   },
+   "autoload-dev": {
+     "psr-4": {
+       "Fiedsch\\Ligaverwaltung\\Tests\\": "tests/"
+     }
+   },
   "extra": {
     "contao-manager-plugin": "Fiedsch\\Ligaverwaltung\\ContaoManager\\Plugin",
     "branch-alias": {
-      "dev-master": "3.0.x-dev"
+      "dev-master": "5.0.x-dev"
     }
   }
 }
