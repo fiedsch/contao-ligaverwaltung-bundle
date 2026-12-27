@@ -16,6 +16,7 @@ namespace Fiedsch\Ligaverwaltung\Helper;
 
 use Contao\Database;
 use Contao\StringUtil;
+use Fiedsch\Ligaverwaltung\Exception\DataNotAsExpectedException;
 use Fiedsch\Ligaverwaltung\Model\BegegnungModel;
 use Fiedsch\Ligaverwaltung\Model\HighlightModel;
 use Fiedsch\Ligaverwaltung\Model\MannschaftModel;
@@ -40,9 +41,12 @@ class DataEntrySaver
      * @param array $data die Daten, die die Vue-App "Begegnungserfassung" übermittelt hat
      *
      * @throws Exception
+     * @throws DataNotAsExpectedException
      */
     public static function handleDataEntryData(int $begegnung, array $data): void
     {
+        $data = self::assureDataIntegrity($data);
+
         $begegnungModel = BegegnungModel::findById($begegnung);
 
         if (!$begegnungModel) {
@@ -337,4 +341,15 @@ class DataEntrySaver
             $player['name'] = StringUtil::decodeEntities($player['name']);
         }
     }
+
+
+    /**
+     * @throws DataNotAsExpectedException
+     */
+    public static function assureDataIntegrity(array $data): array
+    {
+
+        return $data;
+    }
+
 }
