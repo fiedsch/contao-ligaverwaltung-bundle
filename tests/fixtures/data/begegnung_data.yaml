@@ -1,0 +1,360 @@
+# Beispiel für Daten der Begegnungserfassung
+# Die Daten, die der DataIntegrityChecker prüft, sind in tl_begegnung.begegnung_data unter dem Schlüssel app_data gespeichert
+
+spielplan:
+    -   home:
+            - 0
+        away:
+            - 0
+        scores:
+            home: 1
+            away: 2
+        result: '0:1'
+    -   home:
+            - 1
+        away:
+            - 1
+        scores:
+            home: 2
+            away: 0
+        result: '1:0'
+    -   home:
+            - 2
+        away:
+            - 2
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+    -   home:
+            - 3
+        away:
+            - 3
+        scores:
+            home: 2
+            away: 0
+        result: '1:0'
+    -   home:
+            - 0
+        away:
+            - 1
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+    -   home:
+            - 1
+        away:
+            - 0
+        scores:
+            home: 2
+            away: 0
+        result: '1:0'
+    -   home:
+            - 2
+        away:
+            - 3
+        scores:
+            home: 2
+            away: 1
+        result: '1:0'
+    -   home:
+            - 3
+        away:
+            - 2
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+    -   home:
+            - 2
+        away:
+            - 4
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+    -   home:
+            - 3
+        away:
+            - 1
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+    -   home:
+            - 1
+        away:
+            - 2
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+    -   home:
+            - 4
+        away:
+            - 3
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+    -   home:
+            - 3
+        away:
+            - 4
+        scores:
+            home: 1
+            away: 2
+        result: '0:1'
+    -   home:
+            - 2
+        away:
+            - 1
+        scores:
+            home: 1
+            away: 2
+        result: '0:1'
+    -   home:
+            - 4
+        away:
+            - 2
+        scores:
+            home: 1
+            away: 2
+        result: '0:1'
+    -   home:
+            - 1
+        away:
+            - 5
+        scores:
+            home: 1
+            away: 2
+        result: '0:1'
+    -   home:
+            - 4
+            - 2
+        away:
+            - 0
+            - 2
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+    -   home:
+            - 1
+            - 3
+        away:
+            - 4
+            - 5
+        scores:
+            home: 0
+            away: 2
+        result: '0:1'
+home:
+    key: home
+    name: 'Name of Home Team'
+    available:
+        -   name: 'Axel ***'
+            id: 11384
+            pass: '58'
+        -   name: 'Bernhard ***'
+            id: 11383
+            pass: '334'
+        -   name: 'Carol ***'
+            id: 11382
+            pass: '2'
+        -   name: 'Eva ***'
+            id: 11381
+            pass: '1209'
+        -   name: 'Harald ***'
+            id: 11374
+            pass: '54'
+        -   name: 'Mandy ***'
+            id: 11380
+            pass: '38'
+        -   name: 'Marko ***'
+            id: 11379
+            pass: '454'
+        -   name: 'Melanie ***'
+            id: 11375
+            pass: '1050'
+        -   name: 'Ronny ***'
+            id: 11378
+            pass: '56'
+        -   name: 'Thomas ***'
+            id: 11377
+            pass: '61'
+        -   name: 'Noch ein Thomas ***'
+            id: 11376
+            pass: '668'
+        -   name: 'kein Spieler'
+            id: 0
+            pass: 0
+    lineup:
+        - 11378
+        - 11374
+        - 11381
+        - 11375
+        - 11380
+        - 0
+        - 0
+        - 0
+    played:
+        -   ids:
+                - 0
+            slot: 1
+        -   ids:
+                - 1
+            slot: 2
+        -   ids:
+                - 2
+            slot: 3
+        -   ids:
+                - 3
+            slot: 4
+        -   ids:
+                - 0
+            slot: 5
+        -   ids:
+                - 1
+            slot: 6
+        -   ids:
+                - 2
+            slot: 7
+        -   ids:
+                - 3
+            slot: 8
+        -   ids:
+                - 2
+            slot: 9
+        -   ids:
+                - 3
+            slot: 10
+        -   ids:
+                - 1
+            slot: 11
+        -   ids:
+                - 4
+            slot: 12
+        -   ids:
+                - 3
+            slot: 13
+        -   ids:
+                - 2
+            slot: 14
+        -   ids:
+                - 4
+            slot: 15
+        -   ids:
+                - 1
+            slot: 16
+        -   ids:
+                - 4
+                - 2
+            slot: 17
+        -   ids:
+                - 1
+                - 3
+            slot: 18
+away:
+    key: away
+    name: 'Name AwayTeam'
+    available:
+        -   name: 'Bernhard ***'
+            id: 11407
+            pass: '1607'
+        -   name: 'Chyenne ***'
+            id: 11408
+            pass: '2320'
+        -   name: 'Donato ***'
+            id: 11409
+            pass: '795'
+        -   name: 'Holger ***'
+            id: 11412
+            pass: '2338'
+        -   name: 'Lars ***'
+            id: 11406
+            pass: '1634'
+        -   name: 'Michael ***'
+            id: 11405
+            pass: '2284'
+        -   name: 'Miriam ***'
+            id: 11410
+            pass: '2339'
+        -   name: 'Niclas ***'
+            id: 11411
+            pass: '2340'
+        -   name: 'kein Spieler'
+            id: 0
+            pass: 0
+    lineup:
+        - 11407
+        - 11411
+        - 11408
+        - 11406
+        - 11405
+        - 11412
+        - 0
+        - 0
+    played:
+        -   ids:
+                - 0
+            slot: 1
+        -   ids:
+                - 1
+            slot: 2
+        -   ids:
+                - 2
+            slot: 3
+        -   ids:
+                - 3
+            slot: 4
+        -   ids:
+                - 1
+            slot: 5
+        -   ids:
+                - 0
+            slot: 6
+        -   ids:
+                - 3
+            slot: 7
+        -   ids:
+                - 2
+            slot: 8
+        -   ids:
+                - 4
+            slot: 9
+        -   ids:
+                - 1
+            slot: 10
+        -   ids:
+                - 2
+            slot: 11
+        -   ids:
+                - 3
+            slot: 12
+        -   ids:
+                - 4
+            slot: 13
+        -   ids:
+                - 1
+            slot: 14
+        -   ids:
+                - 2
+            slot: 15
+        -   ids:
+                - 5
+            slot: 16
+        -   ids:
+                - 0
+                - 2
+            slot: 17
+        -   ids:
+                - 4
+                - 5
+            slot: 18
+highlights:
+    highfinish_11411: '134'
+    shortleg_11411: '9'
+    highfinish_11374: '109'
+begegnungId: 9891
