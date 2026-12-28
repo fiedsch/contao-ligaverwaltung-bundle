@@ -195,16 +195,11 @@ class DataIntegrityChecker
     /**
      * @throws DataNotAsExpectedException
      */
-    public static function hasHomeAsExpected($data): bool {
-        // TODO
+    public static function hasHomeAwayAsExpected(array $data, string $team): bool {
+        if (!in_array($team, ['home', 'away'])) {
+            throw new DataNotAsExpectedException('Parameter $team must be one of "home", "away"');
+        }
 
-        return true;
-    }
-
-    /**
-     * @throws DataNotAsExpectedException
-     */
-    public static function hasAwayAsExpected($data): bool {
         // TODO
 
         return true;
