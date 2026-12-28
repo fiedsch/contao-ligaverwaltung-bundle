@@ -90,47 +90,6 @@ class DataIntegrityChecker
         }
         // TODO detailliertere Checks von (z.B.) spielplan.i.scores
 
-        // Daten zum Home und zum Away Team
-        // [
-        //     "key" => "home", // bzw. "away"
-        //     "name" => "Mannschaftsname",
-        //     "available" => // numerisch indexierter Array mit Einträgen der Form
-        //                    // [
-        //                    //     "name" => "Name des Spielers",
-        //                    //     "id" => int,
-        //                    //     "pass" => int,
-        //                    // ]
-        //     "lineup" // numerisch indexierter Array mit <int> IDs passend zu available[]['id'] oder 0 für "kein Spieler aufgestellt
-        //     "played" => // numerisch indexierter Array mit Einträgen der Form
-        //                 // [
-        //                 //     "ids" // numerisch indexierter Array mit int Einträgen "Lineup-Position" des eingesetzten Spielers (Index in lineup)
-        //                 //     "slot" => int // Position, an der das Spiel gespielt wurde (einsbasiert)
-        //                 // ]
-        foreach (['home', 'away'] as $homeaway) {
-            $homeAwayData = $data[$homeaway];
-            if (empty($homeAwayData) || !is_array($homeAwayData) || empty($homeAwayData)) {
-                throw new DataNotAsExpectedException($homeaway . ' is required and expected to be a non empty array');
-            }
-            self::hasAllRequiredKeysButNoMore($homeAwayData, ['key', 'name', 'available', 'lineup', 'played'], $homeaway);
-            // Subkeys
-            // 1) available
-            foreach ($homeAwayData['available'] as $entry) {
-                self::hasAllRequiredKeysButNoMore($entry, ['name', 'id', 'pass'], $homeaway . '.available');
-            }
-            // der letzte Eintrag muss der Eintrag für die Auswahl "kein Spieler" sein
-            $testData = $homeAwayData['available'];
-            $lastAvailableEntry = $testData[count($testData) - 1];
-            if (empty($lastAvailableEntry)
-                || (int)$lastAvailableEntry['id'] !== 0 // Note the type cast (we might have "0"
-                || (int)$lastAvailableEntry['pass'] !== 0 // see above
-            ) {
-                throw new DataNotAsExpectedException("The 'no player' entry in $homeaway is missing");
-            }
-            // TODO 2) lineup
-            // TODO 3) played
-        }
-        // TODO detailliertere Checks von (z.B.) {home,away}.available
-
         return true;
     }
 
@@ -193,6 +152,23 @@ class DataIntegrityChecker
     }
 
     /**
+     * Daten zum Home und zum Away Team
+     * [
+     *     "key" => "home", // bzw. "away"
+     *     "name" => "Mannschaftsname",
+     *     "available" => // numerisch indexierter Array mit Einträgen der Form
+     *                    // [
+     *                    //     "name" => "Name des Spielers",
+     *                    //     "id" => int,
+     *                    //     "pass" => int,
+     *                    // ]
+     *     "lineup" // numerisch indexierter Array mit <int> IDs passend zu available[]['id'] oder 0 für "kein Spieler aufgestellt
+     *     "played" => // numerisch indexierter Array mit Einträgen der Form
+     *                 // [
+     *                 //     "ids" // numerisch indexierter Array mit int Einträgen "Lineup-Position" des eingesetzten Spielers (Index in lineup)
+     *                 //     "slot" => int // Position, an der das Spiel gespielt wurde (einsbasiert)
+     *                 // ]
+     *
      * @throws DataNotAsExpectedException
      */
     public static function hasHomeAwayAsExpected(array $data, string $team): bool {
@@ -200,7 +176,30 @@ class DataIntegrityChecker
             throw new DataNotAsExpectedException('Parameter $team must be one of "home", "away"');
         }
 
-        // TODO
+        $teamData = $data[$team];
+        if (empty($teamData) || !is_array($teamData) || empty($teamData)) {
+            throw new DataNotAsExpectedException('Data for key '. $team . ' is required and expected to be a non empty array');
+        }
+        self::hasAllRequiredKeysButNoMore($teamData, ['key', 'name', 'available', 'lineup', 'played'], $homeaway);
+
+        // Subkeys
+        // 1) available
+        foreach ($teamData['available'] as $entry) {
+            self::hasAllRequiredKeysButNoMore($entry, ['name', 'id', 'pass'], $homeaway . '.available');
+        }
+        // der letzte Eintrag muss der Eintrag für die Auswahl "kein Spieler" sein
+        $testData = $teamData['available'];
+        $lastAvailableEntry = $testData[count($testData) - 1];
+        if (empty($lastAvailableEntry)
+            || (int)$lastAvailableEntry['id'] !== 0 // Note the type cast (we might have "0"
+            || (int)$lastAvailableEntry['pass'] !== 0 // see above
+        ) {
+            throw new DataNotAsExpectedException("The 'no player' entry in $homeaway is missing");
+        }
+
+        // TODO 2) lineup
+
+        // TODO 3) played
 
         return true;
     }
