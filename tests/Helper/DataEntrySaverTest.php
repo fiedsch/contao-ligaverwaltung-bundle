@@ -14,6 +14,15 @@ class DataEntrySaverTest extends DataTestCase
     {
         $data = [];
         $this->expectException(DataNotAsExpectedException::class);
+        $this->expectExceptionMessage('Data not expected to be empty!');
+        DataEntrySaver::assureDataIntegrity($data);
+    }
+
+    public function testAssureDataIntegrityWithNonEmptyButNotProperData(): void
+    {
+        $data = 'we would expect an array here';
+        $this->expectException(DataNotAsExpectedException::class);
+        $this->expectExceptionMessage('Data is not an array!');
         DataEntrySaver::assureDataIntegrity($data);
     }
 

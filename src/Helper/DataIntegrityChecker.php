@@ -40,7 +40,7 @@ class DataIntegrityChecker
     /**
      * @throws DataNotAsExpectedException
      */
-    public static function hasData(array $data): bool
+    public static function hasProperDataType(mixed $data): bool
     {
         if (empty($data)) {
             throw new DataNotAsExpectedException('Data not expected to be empty!');

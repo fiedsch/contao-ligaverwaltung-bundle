@@ -346,7 +346,7 @@ class DataEntrySaver
     /**
      * @throws DataNotAsExpectedException
      */
-    public static function assureDataIntegrity(array $data): array
+    public static function assureDataIntegrity(mixed $data): array
     {
 
         return $data;
