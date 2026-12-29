@@ -80,7 +80,7 @@ $GLOBALS['TL_DCA']['tl_begegnung'] = [
     ],
 
     'palettes' => [
-        'default' => '{title_legend},pid,home,away;{details_legend},spiel_tag,spiel_am,published,postponed,kommentar;{vueapp_legend},vue_app',
+        'default' => '{title_legend},pid,home,away;{details_legend},spiel_tag,spiel_am,published,postponed,kommentar;{vueapp_legend},vue_app'/* .',begegnung_data'*/,
     ],
 
     'fields' => [
@@ -153,7 +153,7 @@ $GLOBALS['TL_DCA']['tl_begegnung'] = [
         ],
         'begegnung_data' => [
             // Data not shown in back end
-            // 'inputType' => 'yamlWidget',
+            'inputType' => 'yamlWidget',
             'default' => '',
             'sql' => ['type' => 'blob', 'length' => AbstractMySQLPlatform::LENGTH_LIMIT_BLOB ],
         ],
