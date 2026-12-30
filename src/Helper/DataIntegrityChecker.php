@@ -25,6 +25,30 @@ class DataIntegrityChecker
                 throw new DataNotAsExpectedException('Key '. ($subkey ? $subkey.'.'.$key : $key) .' is not expected to exist in the data');
             }
         }
+
+        return true;
+    }
+
+    protected static function isIntegerList(array $data, ?string $subkey = ''): bool
+    {
+        if (!array_is_list($data)) {
+            return throw new DataNotAsExpectedException('Data ' .($subkey ? "in $subkey" : '') . ' is expected to be a list!');
+        }
+        foreach ($data as $entry) {
+            if (filter_var($entry, FILTER_VALIDATE_INT) === false) {
+                return throw new DataNotAsExpectedException('Data in array' . ($subkey ? " $subkey" : '') . ' are expected to be integers!');
+            }
+        }
+
+        return true;
+    }
+
+    protected static function isInteger(mixed $value, ?string $subkey = ''): bool
+    {
+        if (filter_var($value, FILTER_VALIDATE_INT) === false) {
+            return throw new DataNotAsExpectedException('Value '. ($subkey ? "$subkey " : '') . 'is not an integer!');
+        }
+
         return true;
     }
 
@@ -42,6 +66,9 @@ class DataIntegrityChecker
      */
     public static function hasProperDataType(mixed $data): bool
     {
+        if (!is_array($data)) {
+            throw new DataNotAsExpectedException('Data is not an array!');
+        }
         if (empty($data)) {
             throw new DataNotAsExpectedException('Data not expected to be empty!');
         }
@@ -62,33 +89,45 @@ class DataIntegrityChecker
 
     public static function hasBegegnungId(array $data): bool
     {
-        if (empty($data['begegnungId']) || !filter_var($data['begegnungId'], FILTER_VALIDATE_INT)) {
-            throw new DataNotAsExpectedException('Begegnung id is required and expected to be an integer');
+        if (empty($data['begegnungId'])) {
+            throw new DataNotAsExpectedException('begegnungId is required');
         }
+        self::isInteger($data['begegnungId']);
 
         return true;
     }
 
     /**
+     * Spielplan (inkl. Ergebnissen): numerisch indexierter Array mit Einträgen der Form
+     * [
+     *    "home" => [ int ] für Einzel oder [ int, int ] bei Doppeln
+     *    "away" => wie "home"
+     *    "scores" => [ "home" => int, "away" => int ]
+     *    "result" => string|null // Muster für den string: "<int>:<int>"
+     * ]
+     *
      * @throws DataNotAsExpectedException
      */
     public static function hasSpielplanAsExpected(array $data): bool
     {
-        // Spielplan (inkl. Ergebnissen): numerisch indexierter Array mit Einträgen der Form
-        // [
-        //    "home" => [ int ] für Einzel oder [ int, int ] bei Doppeln
-        //    "away" => wie "home"
-        //    "scores" => [ "home" => int, "away" => int ]
-        //    "result" => string|null> // Muster für den string: "<int>:<int>"
-        // ]
         $spielplanData = $data['spielplan'];
         if (empty($spielplanData) || !is_array($spielplanData) || empty($spielplanData)) {
             throw new DataNotAsExpectedException('spielplan is required and expected to be a non empty array');
         }
         foreach ($spielplanData as $entry) {
+            if (!is_array($entry)) {
+                throw new DataNotAsExpectedException('spielplan entry expected to be an array');
+            }
             self::hasAllRequiredKeysButNoMore($entry, ['home', 'away', 'scores', 'result'], 'spielplan');
+            self::hasAllRequiredKeysButNoMore($entry['scores'], ['home', 'away'], 'spielplan.scores');
+
+            self::isIntegerList($entry['home'], 'spielplan.home');
+            self::isIntegerList($entry['away'], 'spielplan.away');
+
+            if (null !== $entry['result'] && !preg_match('/^\d+:\d+$/', $entry['result'])) {
+                throw new DataNotAsExpectedException('spielplan.i.result not as expected');
+            }
         }
-        // TODO detailliertere Checks von (z.B.) spielplan.i.scores
 
         return true;
     }
@@ -104,7 +143,7 @@ class DataIntegrityChecker
      */
     public static function hasHighlightsAsExpected(array $data): bool
     {
-        // Keine Highlights. Auch schlecht gespielt, aber technisch OK.
+        // Keine Highlights. Schlecht gespielt, aber technisch OK.
         if (empty($data['highlights'])) {
             return true;
         }
@@ -121,30 +160,21 @@ class DataIntegrityChecker
                 throw new DataNotAsExpectedException('Highlight ' . $key . ' does not start with one80, one71, shortleg or highfinish');
             }
 
+            // Bsp.: "one80_12345" => 3 <=> Spieler mit der ID 12345 hat 3 one80-Highlights
             if (in_array($prefix, ['one80', 'one71'])) {
-                if (!filter_var($suffix, FILTER_VALIDATE_INT)) {
-                    throw new DataNotAsExpectedException('Highlight ' . $key . ' does have a proper player value');
-                }
-                if (!filter_var($value, FILTER_VALIDATE_INT)) {
-                    throw new DataNotAsExpectedException('Highlight ' . $key . ' does have a proper data value '. $value);
-                }
+                self::isInteger($suffix, 'playerId'); // 12345 im obigen Beispiel
+                self::isInteger($value, 'data'); // 3 im obigen Beispiel
             }
 
             if (in_array($prefix, ['highfinish', 'shortleg'])) {
-                if (!filter_var($suffix, FILTER_VALIDATE_INT)) {
-                    throw new DataNotAsExpectedException('Highlight ' . $key . ' does have a proper player value');
-                }
+                self::isInteger($suffix, 'playerId'); // siehe obiges one80 Beispiel
 
                 // Logic/cleanup as in DataEntrySaver: entries are a comma separated list of numbers
                 $value = preg_replace('/[^\d,]/', '', $value);
 
                 $entries = explode(',', $value);
-                $nonEmptyEntries = array_filter($entries, fn($el) => $el !== ''); // possibly caused ba a trailing comma
-                foreach ($nonEmptyEntries as $entry) {
-                    if (!filter_var($entry, FILTER_VALIDATE_INT)) {
-                        throw new DataNotAsExpectedException('Highlight ' . $key . ' does have a proper data value.');
-                    }
-                }
+                $nonEmptyEntries = array_filter($entries, fn($el) => $el !== ''); // empty entries may be possible, if we have a trailing comma
+                self::isIntegerList($nonEmptyEntries, 'highfinish|shortleg');
             }
         }
 
@@ -180,26 +210,40 @@ class DataIntegrityChecker
         if (empty($teamData) || !is_array($teamData) || empty($teamData)) {
             throw new DataNotAsExpectedException('Data for key '. $team . ' is required and expected to be a non empty array');
         }
-        self::hasAllRequiredKeysButNoMore($teamData, ['key', 'name', 'available', 'lineup', 'played'], $homeaway);
+        self::hasAllRequiredKeysButNoMore($teamData, ['key', 'name', 'available', 'lineup', 'played'],  $team);
 
         // Subkeys
+
         // 1) available
         foreach ($teamData['available'] as $entry) {
-            self::hasAllRequiredKeysButNoMore($entry, ['name', 'id', 'pass'], $homeaway . '.available');
+            self::hasAllRequiredKeysButNoMore($entry, ['name', 'id', 'pass'], $team . '.available');
         }
         // der letzte Eintrag muss der Eintrag für die Auswahl "kein Spieler" sein
         $testData = $teamData['available'];
         $lastAvailableEntry = $testData[count($testData) - 1];
         if (empty($lastAvailableEntry)
-            || (int)$lastAvailableEntry['id'] !== 0 // Note the type cast (we might have "0"
+            || (int)$lastAvailableEntry['id'] !== 0 // Note the type cast (we might have "0")
             || (int)$lastAvailableEntry['pass'] !== 0 // see above
         ) {
-            throw new DataNotAsExpectedException("The 'no player' entry in $homeaway is missing");
+            throw new DataNotAsExpectedException("The 'no player' entry in $team is missing");
         }
 
-        // TODO 2) lineup
+        // 2) lineup
+        if (!array_is_list($teamData['lineup'])
+            || $teamData['lineup'] !== array_filter($teamData['lineup'], fn($el) => filter_var($el, FILTER_VALIDATE_INT) !== false)
+        ) {
+            throw new DataNotAsExpectedException("Data in $team"."['lineup'] must be integers only");
+        };
 
-        // TODO 3) played
+        // 3) played
+        if (!array_is_list($teamData['played'])) {
+            throw new DataNotAsExpectedException("Data in $team"."['played'] not as expected (not a list)");
+        }
+        foreach ($teamData['played'] as $entry) {
+            self::hasAllRequiredKeysButNoMore($entry, ['ids', 'slot'], $team . '.played.i');
+            self::isIntegerList($entry['ids'], "$team.played.i.ids");
+            self::isInteger($entry['slot'], "$team.played.i.slot");
+        }
 
         return true;
     }
