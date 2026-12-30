@@ -15,7 +15,7 @@ class DataIntegrityChecker
     protected static function hasAllRequiredKeysButNoMore(array $data, array $expectedKeys, ?string $subkey = null): bool
     {
         foreach ($expectedKeys as $key) {
-            if (!isset($data[$key])) {
+            if (!array_key_exists($key, $data)) {
                 return throw new DataNotAsExpectedException('Key ' .  ($subkey ? $subkey.'.'.$key : $key) . ' does not exist!');
             }
         }
