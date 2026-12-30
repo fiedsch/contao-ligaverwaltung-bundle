@@ -9,11 +9,13 @@ use Symfony\Component\Yaml\Yaml;
 
 class DataTestCase extends TestCase
 {
-    protected array $data = [];
+    protected array $data_initialized = [];
+    protected array $data_full = [];
     public function setUp(): void
     {
         parent::setUp();
 
-        $this->data = Yaml::parseFile(__DIR__ . '/../fixtures/data/begegnung_data.yaml');
+        $this->data_full = Yaml::parseFile(__DIR__ . '/../fixtures/data/begegnung_data.yaml');
+        $this->data_initialized = Yaml::parseFile(__DIR__ . '/../fixtures/data/begegnung_data_initial.yaml');
     }
 }

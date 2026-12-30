@@ -28,6 +28,6 @@ class DataEntrySaverTest extends DataTestCase
 
     public function testAssureDataIntegrityWithNonEmptyData(): void
     {
-        $this->assertEquals($this->data, DataEntrySaver::assureDataIntegrity($this->data));
+        $this->assertEquals($this->data_full, DataEntrySaver::assureDataIntegrity($this->data_full));
     }
 }

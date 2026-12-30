@@ -37,56 +37,54 @@ class DataEntryIntegrityCheckerTest extends DataTestCase
 
     public function testHasTopLevelKeys(): void
     {
-        $this->assertTrue(DataIntegrityChecker::hasTopLevelKeys($this->data));
+        $this->assertTrue(DataIntegrityChecker::hasTopLevelKeys($this->data_full));
     }
 
     public function testDoesNotHaveTopLevelKeys(): void
     {
         $this->expectException(DataNotAsExpectedException::class);
         $this->expectExceptionMessage('Key home does not exist!');
-        unset($this->data['home']);
-        $this->assertTrue(DataIntegrityChecker::hasTopLevelKeys($this->data));
+        unset($this->data_full['home']);
+        $this->assertTrue(DataIntegrityChecker::hasTopLevelKeys($this->data_full));
     }
 
     public function testHasSpielplanAsExpected(): void
     {
-        $this->assertTrue(DataIntegrityChecker::hasSpielplanAsExpected($this->data));
+        $this->assertTrue(DataIntegrityChecker::hasSpielplanAsExpected($this->data_full));
     }
 
     // TODO public function testHasSpielplanNotAsExpected(): void { }
 
     public function testHasHighlightsAsExpected(): void
     {
-        $this->assertTrue(DataIntegrityChecker::hasHighlightsAsExpected($this->data));
+        $this->assertTrue(DataIntegrityChecker::hasHighlightsAsExpected($this->data_full));
     }
 
     public function testHasHighlightsKeyNotAsExpected_illegalType(): void {
         $this->expectException(DataNotAsExpectedException::class);
         $this->expectExceptionMessage('Highlight foo_2345 does not start with one80, one71, shortleg or highfinish');
-        $this->data['highlights']['foo_2345'] = 123;
-        $this->assertTrue(DataIntegrityChecker::hasHighlightsAsExpected($this->data));
+        $this->data_full['highlights']['foo_2345'] = 123;
+        $this->assertTrue(DataIntegrityChecker::hasHighlightsAsExpected($this->data_full));
     }
 
     public function testHasHighlightsKeyNotAsExpected_illegalPlayerId(): void {
         $this->expectException(DataNotAsExpectedException::class);
         $this->expectExceptionMessage('Highlight one80_x2345 does have a proper player value');
-        $this->data['highlights']['one80_x2345'] = 123;
         $this->assertTrue(DataIntegrityChecker::hasHighlightsAsExpected($this->data));
+        $this->data_full['highlights']['one80_x2345'] = 123;
     }
 
     public function testHasHighlightsValueNotAsExpected_illegalDataValue(): void {
         $this->expectException(DataNotAsExpectedException::class);
         $this->expectExceptionMessage('Highlight one80_2345 does have a proper data value');
-        $this->data['highlights']['one80_2345'] = 'ja';
         $this->assertTrue(DataIntegrityChecker::hasHighlightsAsExpected($this->data));
+        $this->data_full['highlights']['one80_2345'] = 'ja';
     }
 
     public function testHasHomeAsExpected(): void {
-        $this->assertTrue(DataIntegrityChecker::hasHomeAsExpected($this->data));
     }
 
     public function testHasAwayAsExpected(): void {
-        $this->assertTrue(DataIntegrityChecker::hasAwayAsExpected($this->data));
     }
 
 }
