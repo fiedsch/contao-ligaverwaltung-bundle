@@ -73,7 +73,7 @@ class BegegnungDataEntryWidget extends Widget
         try {
             DataEntrySaver::handleDataEntryData($this->activeRecord->id /* == $inputData['begegnungId']*/, $inputData);
         } catch (Exception $e) {
-            $this->addError($e->getMessage());
+            $this->addError("In der Datenerfassungsmaske ist ein Fehler aufgetreten. (technische Details: <code>".$e->getMessage().'</code>)');
         }
     }
 
