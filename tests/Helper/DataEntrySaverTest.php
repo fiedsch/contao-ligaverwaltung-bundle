@@ -30,4 +30,9 @@ class DataEntrySaverTest extends DataTestCase
     {
         $this->assertEquals($this->data_full, DataEntrySaver::assureDataIntegrity($this->data_full));
     }
+
+    public function testAssureDataIntegrityWithInitialData(): void
+    {
+        $this->assertEquals($this->data_initialized, DataEntrySaver::assureDataIntegrity($this->data_initialized));
+    }
 }

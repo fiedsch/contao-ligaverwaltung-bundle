@@ -108,16 +108,19 @@ class DataEntryIntegrityCheckerTest extends DataTestCase
     {
         $data = 'x';
         $this->expectException(DataNotAsExpectedException::class);
+        $this->expectExceptionMessage('Data is not an array!');
         DataIntegrityChecker::hasProperDataType($data);
     }
 
-    public function testHasDataWithProper(): void
+    public function testHasProperDataWithProperData(): void
     {
+        $this->assertTrue(DataIntegrityChecker::hasProperDataType($this->data_initialized));
         $this->assertTrue(DataIntegrityChecker::hasProperDataType($this->data_full));
     }
 
     public function testHasTopLevelKeys(): void
     {
+        $this->assertTrue(DataIntegrityChecker::hasTopLevelKeys($this->data_initialized));
         $this->assertTrue(DataIntegrityChecker::hasTopLevelKeys($this->data_full));
     }
 
@@ -129,9 +132,9 @@ class DataEntryIntegrityCheckerTest extends DataTestCase
         $this->assertTrue(DataIntegrityChecker::hasTopLevelKeys($this->data_full));
     }
 
-
     public function testHasBegegnungId(): void
     {
+        $this->assertTrue(DataIntegrityChecker::hasBegegnungId($this->data_initialized));
         $this->assertTrue(DataIntegrityChecker::hasBegegnungId($this->data_full));
     }
 
@@ -140,6 +143,7 @@ class DataEntryIntegrityCheckerTest extends DataTestCase
         $this->expectException(DataNotAsExpectedException::class);
         $this->expectExceptionMessage('begegnungId is required');
         // unset($this->data_full['begegnungId']);
+        // Even if the 'begegnungId key is present, we require the stored data to be available
         $this->data_full['begegnungId'] = null;
         $this->assertTrue(DataIntegrityChecker::hasBegegnungId($this->data_full));
     }
@@ -151,7 +155,6 @@ class DataEntryIntegrityCheckerTest extends DataTestCase
         $this->data_full['begegnungId'] = 'a';
         $this->assertTrue(DataIntegrityChecker::hasBegegnungId($this->data_full));
     }
-
 
     public function testHasSpielplanAsExpected(): void
     {
@@ -168,6 +171,7 @@ class DataEntryIntegrityCheckerTest extends DataTestCase
 
     public function testHasHighlightsAsExpected(): void
     {
+        $this->assertTrue(DataIntegrityChecker::hasHighlightsAsExpected($this->data_initialized));
         $this->assertTrue(DataIntegrityChecker::hasHighlightsAsExpected($this->data_full));
     }
 
@@ -193,17 +197,27 @@ class DataEntryIntegrityCheckerTest extends DataTestCase
     }
 
     public function testHasHomeAwayAsExpected(): void {
+        $this->assertTrue(DataIntegrityChecker::hasHomeAwayAsExpected($this->data_initialized, 'home'));
         $this->assertTrue(DataIntegrityChecker::hasHomeAwayAsExpected($this->data_full, 'home'));
+        $this->assertTrue(DataIntegrityChecker::hasHomeAwayAsExpected($this->data_initialized, 'away'));
+        $this->assertTrue(DataIntegrityChecker::hasHomeAwayAsExpected($this->data_full, 'away'));
     }
 
     public function testHasHomeAwayAsExpectedThrowsExceptionOnWrongKey(): void {
-
         $this->expectException(DataNotAsExpectedException::class);
         $this->expectExceptionMessage('Parameter $team must be one of "home", "away"');
+        // The parameter we pass to hasHomeAwayAsExpected() has to be either 'home' or 'away'
         $this->assertTrue(DataIntegrityChecker::hasHomeAwayAsExpected($this->data_full, 'not_expected'));
     }
 
-    public function testHasHomeAwayAsExpectedThrowsExceptionOnMissingNoPlayerEntry(): void {
+    public function testHasHomeAwayAsExpectedThrowsExceptionOnMissingNoPlayerEntry_InitializedData(): void
+    {
+        unset($this->data_initialized['home']['available'][count($this->data_initialized['home']['available']) - 1]);
+        $this->expectException(DataNotAsExpectedException::class);
+        $this->expectExceptionMessage("The 'no player' entry in home is missing");
+        $this->assertTrue(DataIntegrityChecker::hasHomeAwayAsExpected($this->data_initialized, 'home'));
+    }
+    public function testHasHomeAwayAsExpectedThrowsExceptionOnMissingNoPlayerEntry_FullData(): void {
         unset($this->data_full['home']['available'][count($this->data_full['home']['available'])-1]);
         $this->expectException(DataNotAsExpectedException::class);
         $this->expectExceptionMessage("The 'no player' entry in home is missing");
