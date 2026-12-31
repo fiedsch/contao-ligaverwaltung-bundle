@@ -77,4 +77,10 @@ class BegegnungDataEntryWidget extends Widget
         }
     }
 
+    public function generateWithError($blnSwitchOrder = false)
+    {
+        return parent::generateWithError(false); // Fehlermeldung über dem Widget anzeigen
+    }
+
+
 }
