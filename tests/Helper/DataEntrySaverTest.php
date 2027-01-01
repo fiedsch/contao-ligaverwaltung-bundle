@@ -35,4 +35,22 @@ class DataEntrySaverTest extends DataTestCase
     {
         $this->assertEquals($this->data_initialized, DataEntrySaver::assureDataIntegrity($this->data_initialized));
     }
+
+    public function testFixHighlights(): void
+    {
+        $data = $this->data_full;
+        $subclass = new class extends DataEntrySaver {
+            public function exposed(array &$data): void
+            {
+                self::fixHighlights($data);
+            }
+        };
+
+        $numHighlightsBeforeAdd = count($data['highlights']);
+        // Add an empty entry, which has to be removed by DataEntrySaver::fixHighlights()
+        $data['highlights']['one80_54321'] = '';
+        // this call should remove the entry we just added
+        $subclass->exposed($data);
+        $this->assertEquals($numHighlightsBeforeAdd, count($data['highlights']));
+    }
 }

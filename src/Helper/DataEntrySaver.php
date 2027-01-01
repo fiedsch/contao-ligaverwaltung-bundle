@@ -342,6 +342,20 @@ class DataEntrySaver
         }
     }
 
+    /**
+     * Patch für die Begegnungserfassung Vue-App, die ein gelöschtes Highlight als leeren String in den Daten vorhält,
+     * anstelle den Eintrag ganz zu entfernen. Bsp.:
+     * "highlights":{"one80_11384":"","highfinish_11384":""}
+     * Siehe auch https://github.com/fiedsch/begegnungserfassung/issues/10
+     */
+    protected static function fixHighlights(array &$data): void
+    {
+        foreach ($data['highlights'] as $key => $value) {
+            if (empty($value)) {
+                unset($data['highlights'][$key]);
+            }
+        }
+    }
 
     /**
      * @throws DataNotAsExpectedException

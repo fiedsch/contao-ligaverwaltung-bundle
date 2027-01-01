@@ -174,6 +174,9 @@ class DataIntegrityChecker
 
                 $entries = explode(',', $value);
                 $nonEmptyEntries = array_filter($entries, fn($el) => $el !== ''); // empty entries may be possible, if we have a trailing comma
+                // Note: the above would also take care of the shortcoming in the vue app, which does not remove entries in 'highlights' that have
+                // been changed from a value to the empty string (i.e. deleted in the data entry form). This why only some tests for highlights failed :-o)
+                /** @see DataEntrySaver::fixHighlights() */
                 self::isIntegerList($nonEmptyEntries, 'highfinish|shortleg');
             }
         }
