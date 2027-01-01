@@ -46,13 +46,13 @@ class HighlightModel extends Model
     /**
      * @return array
      */
-    public static function getOptionsArray(): array
-    {
-        return [
-            self::TYPE_180 => '180',
-            self::TYPE_171 => '171',
-            self::TYPE_SHORTLEG => 'Short Leg',
-            self::TYPE_HIGHFINISH => 'High Finish',
-        ];
-    }
+//    public static function getOptionsArray(): array
+//    {
+//        return [
+//            self::TYPE_180 => '180',
+//            self::TYPE_171 => '171',
+//            self::TYPE_SHORTLEG => 'Short Leg',
+//            self::TYPE_HIGHFINISH => 'High Finish',
+//        ];
+//    }
 }

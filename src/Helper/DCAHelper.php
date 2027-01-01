@@ -510,40 +510,40 @@ class DCAHelper
      *
      * @throws Exception
      */
-    public static function getHomeSpielerForSelect(DataContainer $dc): array
-    {
-        $initial = [0 => 'Kein Spieler (ID 0)'];
-
-        $activeRecord = $dc->getActiveRecord();
-
-        if (!$activeRecord || !$activeRecord['pid']) {
-            return $initial;
-        }
-        $begegnung = BegegnungModel::findById($activeRecord['pid']);
-
-        if (!$begegnung) {
-            return $initial;
-        }
-
-        $result = [];
-        $spieler = SpielerModel::findByPid($begegnung->home);
-
-        if ($spieler) {
-            foreach ($spieler as $sp) {
-                $member = $sp->getRelated('member_id');
-                $result[$sp->id] = self::makeSpielerName($member, true);
-            }
-        }
-        // Nach Namen sortieren
-        uasort(
-            $result,
-            static function ($a, $b) {
-                return $a < $b ? -1 : ($a > $b ? +1 : 0);
-            }
-        );
-
-        return $result;
-    }
+//    public static function getHomeSpielerForSelect(DataContainer $dc): array
+//    {
+//        $initial = [0 => 'Kein Spieler (ID 0)'];
+//
+//        $activeRecord = $dc->getActiveRecord();
+//
+//        if (!$activeRecord || !$activeRecord['pid']) {
+//            return $initial;
+//        }
+//        $begegnung = BegegnungModel::findById($activeRecord['pid']);
+//
+//        if (!$begegnung) {
+//            return $initial;
+//        }
+//
+//        $result = [];
+//        $spieler = SpielerModel::findByPid($begegnung->home);
+//
+//        if ($spieler) {
+//            foreach ($spieler as $sp) {
+//                $member = $sp->getRelated('member_id');
+//                $result[$sp->id] = self::makeSpielerName($member, true);
+//            }
+//        }
+//        // Nach Namen sortieren
+//        uasort(
+//            $result,
+//            static function ($a, $b) {
+//                return $a < $b ? -1 : ($a > $b ? +1 : 0);
+//            }
+//        );
+//
+//        return $result;
+//    }
 
     /**
      * Spieler der Gastmannschaft
@@ -551,39 +551,39 @@ class DCAHelper
      *
      * @throws Exception
      */
-    public static function getAwaySpielerForSelect(DataContainer $dc): array
-    {
-        $initial = [0 => 'Kein Spieler (ID 0)'];
-        $activeRecord = $dc->getActiveRecord();
-
-        if (!$activeRecord || !$activeRecord['pid']) {
-            return $initial;
-        }
-        $begegnung = BegegnungModel::findById($activeRecord['pid']);
-
-        if (!$begegnung) {
-            return $initial;
-        }
-
-        $result = []; // $initial;
-        $spieler = SpielerModel::findByPid($begegnung->away);
-
-        if ($spieler) {
-            foreach ($spieler as $sp) {
-                $member = $sp->getRelated('member_id');
-                $result[$sp->id] = self::makeSpielerName($member, true);
-            }
-        }
-        // Nach Namen sortieren
-        uasort(
-            $result,
-            static function ($a, $b) {
-                return $a < $b ? -1 : ($a > $b ? +1 : 0);
-            }
-        );
-
-        return $result;
-    }
+//    public static function getAwaySpielerForSelect(DataContainer $dc): array
+//    {
+//        $initial = [0 => 'Kein Spieler (ID 0)'];
+//        $activeRecord = $dc->getActiveRecord();
+//
+//        if (!$activeRecord || !$activeRecord['pid']) {
+//            return $initial;
+//        }
+//        $begegnung = BegegnungModel::findById($activeRecord['pid']);
+//
+//        if (!$begegnung) {
+//            return $initial;
+//        }
+//
+//        $result = []; // $initial;
+//        $spieler = SpielerModel::findByPid($begegnung->away);
+//
+//        if ($spieler) {
+//            foreach ($spieler as $sp) {
+//                $member = $sp->getRelated('member_id');
+//                $result[$sp->id] = self::makeSpielerName($member, true);
+//            }
+//        }
+//        // Nach Namen sortieren
+//        uasort(
+//            $result,
+//            static function ($a, $b) {
+//                return $a < $b ? -1 : ($a > $b ? +1 : 0);
+//            }
+//        );
+//
+//        return $result;
+//    }
 
     /**
      * Label für ein Spiel
@@ -830,54 +830,54 @@ class DCAHelper
      * tl_highlight.fields.spieler_id.options_callback
      * @throws Exception
      */
-    public function getSpielerForHighlight(?DataContainer $dc): array
-    {
-        $result = [];
-        $spieler = null;
-        $activeRecord = $dc?->getActiveRecord();
-
-        if ($activeRecord) {
-            $begegnung = BegegnungModel::findById($activeRecord['begegnung_id']);
-            $spieler = SpielerModel::findBy(
-                ['(tl_spieler.pid=? OR tl_spieler.pid=?) AND (tl_spieler.active=1)'],
-                [$begegnung->home, $begegnung->away]
-            );
-        }
-
-        if ($spieler) {
-            foreach ($spieler as $s) {
-                $result[$s->id] = $s->getNameAndMannschaft();
-            }
-        }
-        asort($result);
-
-        return $result;
-    }
+//    public function getSpielerForHighlight(?DataContainer $dc): array
+//    {
+//        $result = [];
+//        $spieler = null;
+//        $activeRecord = $dc?->getActiveRecord();
+//
+//        if ($activeRecord) {
+//            $begegnung = BegegnungModel::findById($activeRecord['begegnung_id']);
+//            $spieler = SpielerModel::findBy(
+//                ['(tl_spieler.pid=? OR tl_spieler.pid=?) AND (tl_spieler.active=1)'],
+//                [$begegnung->home, $begegnung->away]
+//            );
+//        }
+//
+//        if ($spieler) {
+//            foreach ($spieler as $s) {
+//                $result[$s->id] = $s->getNameAndMannschaft();
+//            }
+//        }
+//        asort($result);
+//
+//        return $result;
+//    }
 
     /**
      * tl_highlight.fields.begegnung_id.options_callback
      * @throws Exception
      *
      */
-    public function getBegegnungenForHighlight(): array
-    {
-        $result = [];
-        $begegnungen = BegegnungModel::findAll(['eager' => true]);
-
-        foreach ($begegnungen as $begegnung) {
-            // Dieser Filter reduziert zwar bei Neueingaben die Anzahl
-            // der Optionen im Drop-Down, führt aber beim Bearbeiten alter
-            // Records (abgeschlossenen Ligen) dazu, daß das Dropdown nicht
-            // korrekt zum bereits erfassten Wert gesetzt ist (werden kann).
-            // Workaround: 'filter' in tl_highlight setzen!
-            if ($begegnung->getRelated('pid')->aktiv) {
-                $result[$begegnung->id] = $begegnung->getLabel();
-            }
-        }
-        asort($result);
-
-        return $result;
-    }
+//    public function getBegegnungenForHighlight(): array
+//    {
+//        $result = [];
+//        $begegnungen = BegegnungModel::findAll(['eager' => true]);
+//
+//        foreach ($begegnungen as $begegnung) {
+//            // Dieser Filter reduziert zwar bei Neueingaben die Anzahl
+//            // der Optionen im Drop-Down, führt aber beim Bearbeiten alter
+//            // Records (abgeschlossenen Ligen) dazu, daß das Dropdown nicht
+//            // korrekt zum bereits erfassten Wert gesetzt ist (werden kann).
+//            // Workaround: 'filter' in tl_highlight setzen!
+//            if ($begegnung->getRelated('pid')->aktiv) {
+//                $result[$begegnung->id] = $begegnung->getLabel();
+//            }
+//        }
+//        asort($result);
+//
+//        return $result;
+//    }
 
     public function addCustomRegexp(string $strRegexp, string $varValue, Widget $objWidget): bool
     {
@@ -903,42 +903,42 @@ class DCAHelper
      * - leere Zellen (entstanden durch überflüssige Kommata) entfernen
      *   (Bsp.: "1,2," Ohne Bereinigung => [1,2,''], Soll => [1,2].
      */
-    public function cleanCsvDigitList(string $value, DataContainer $dc): string
-    {
-        $entries = explode(',', str_replace(' ', '', $value));
-        $entries = array_filter(
-            $entries,
-            static function ($entry) {
-                return '' !== $entry;
-            }
-        );
-        sort($entries);
-
-        $activeRecord = $dc->getActiveRecord();
-
-        switch ($activeRecord['type']) {
-            case HighlightModel::TYPE_180:
-            case HighlightModel::TYPE_171:
-                if (count($entries) > 1) {
-                    throw new RuntimeException('Bitte nur die Anzahl eingeben!');
-                }
-                break;
-
-            case HighlightModel::TYPE_SHORTLEG:
-                if (array_filter($entries, static function ($el) { return $el > 20; })) {
-                    throw new RuntimeException('Bitte nur Werte kleiner/gleich 20 eingeben!');
-                }
-                break;
-
-            case HighlightModel::TYPE_HIGHFINISH:
-                if (array_filter($entries, static function ($el) { return $el < 100; })) {
-                    throw new RuntimeException('Bitte nur Werte größer/gleich 100 eingeben!');
-                }
-                break;
-        }
-
-        return implode(',', $entries);
-    }
+//    public function cleanCsvDigitList(string $value, DataContainer $dc): string
+//    {
+//        $entries = explode(',', str_replace(' ', '', $value));
+//        $entries = array_filter(
+//            $entries,
+//            static function ($entry) {
+//                return '' !== $entry;
+//            }
+//        );
+//        sort($entries);
+//
+//        $activeRecord = $dc->getActiveRecord();
+//
+//        switch ($activeRecord['type']) {
+//            case HighlightModel::TYPE_180:
+//            case HighlightModel::TYPE_171:
+//                if (count($entries) > 1) {
+//                    throw new RuntimeException('Bitte nur die Anzahl eingeben!');
+//                }
+//                break;
+//
+//            case HighlightModel::TYPE_SHORTLEG:
+//                if (array_filter($entries, static function ($el) { return $el > 20; })) {
+//                    throw new RuntimeException('Bitte nur Werte kleiner/gleich 20 eingeben!');
+//                }
+//                break;
+//
+//            case HighlightModel::TYPE_HIGHFINISH:
+//                if (array_filter($entries, static function ($el) { return $el < 100; })) {
+//                    throw new RuntimeException('Bitte nur Werte größer/gleich 100 eingeben!');
+//                }
+//                break;
+//        }
+//
+//        return implode(',', $entries);
+//    }
 
     /**
      * Label für einen Spieler

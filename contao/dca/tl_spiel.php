@@ -97,7 +97,7 @@ $GLOBALS['TL_DCA']['tl_spiel'] = [
             'inputType' => 'select',
             'eval' => ['tl_class' => 'w50 clr', 'chosen' => true, 'mandatory' => false, 'includeBlankOption' => true],
             'relation' => ['type' => 'hasOne', 'table' => 'tl_spieler', 'load' => 'lazy'],
-            'options_callback' => [DCAHelper::class, 'getHomeSpielerForSelect'],
+            //'options_callback' => [DCAHelper::class, 'getHomeSpielerForSelect'],
             'sql' => ['type' => 'integer', 'default' => 0],
         ],
         'away' => [
@@ -107,7 +107,7 @@ $GLOBALS['TL_DCA']['tl_spiel'] = [
             'inputType' => 'select',
             'eval' => ['tl_class' => 'w50', 'chosen' => true, 'mandatory' => false, 'includeBlankOption' => true],
             'relation' => ['type' => 'hasOne', 'table' => 'tl_spieler', 'load' => 'lazy'],
-            'options_callback' => [DCAHelper::class, 'getAwaySpielerForSelect'],
+            //'options_callback' => [DCAHelper::class, 'getAwaySpielerForSelect'],
             'sql' => ['type' => 'integer', 'default' => 0],
         ],
         'score_home' => [
@@ -134,7 +134,7 @@ $GLOBALS['TL_DCA']['tl_spiel'] = [
             'inputType' => 'select',
             'eval' => ['tl_class' => 'w50 clr', 'chosen' => true, 'mandatory' => true, 'includeBlankOption' => true],
             'relation' => ['type' => 'hasOne', 'table' => 'tl_spieler', 'load' => 'lazy'],
-            'options_callback' => [DCAHelper::class, 'getHomeSpielerForSelect'],
+            //'options_callback' => [DCAHelper::class, 'getHomeSpielerForSelect'],
             'sql' => ['type' => 'integer', 'default' => 0],
         ],
         'away2' => [
@@ -144,7 +144,7 @@ $GLOBALS['TL_DCA']['tl_spiel'] = [
             'inputType' => 'select',
             'eval' => ['tl_class' => 'w50', 'chosen' => true, 'mandatory' => true, 'includeBlankOption' => true],
             'relation' => ['type' => 'hasOne', 'table' => 'tl_spieler', 'load' => 'lazy'],
-            'options_callback' => [DCAHelper::class, 'getAwaySpielerForSelect'],
+            //'options_callback' => [DCAHelper::class, 'getAwaySpielerForSelect'],
             'sql' => ['type' => 'integer', 'default' => 0],
         ],
     ],

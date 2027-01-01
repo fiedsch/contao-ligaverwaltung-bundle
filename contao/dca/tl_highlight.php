@@ -89,7 +89,7 @@ $GLOBALS['TL_DCA']['tl_highlight'] = [
             'inputType' => 'select',
             'filter' => true,
             'foreignKey' => 'tl_begegnung.id',
-            'options_callback' => [DCAHelper::class, 'getBegegnungenForHighlight'],
+            // 'options_callback' => [DCAHelper::class, 'getBegegnungenForHighlight'], // !
             'eval' => ['submitOnChange' => true, 'chosen' => true, 'includeBlankOption' => true, 'mandatory' => false, 'tl_class' => 'w50'],
             'sql' => ['type' => 'integer', 'default' => 0, 'unsigned' => true],
         ],
@@ -97,7 +97,7 @@ $GLOBALS['TL_DCA']['tl_highlight'] = [
             'inputType' => 'select',
             'sorting' => false,
             'foreignKey' => 'tl_spieler.id',
-            'options_callback' => [DCAHelper::class, 'getSpielerForHighlight'],
+            //'options_callback' => [DCAHelper::class, 'getSpielerForHighlight'], // !
             'eval' => ['chosen' => true, 'includeBlankOption' => true, 'mandatory' => false, 'tl_class' => 'w50'],
             'sql' => ['type' => 'integer', 'default' => 0, 'unsigned' => true],
         ],
@@ -105,14 +105,14 @@ $GLOBALS['TL_DCA']['tl_highlight'] = [
             'inputType' => 'select',
             'sorting' => false,
             'filter' => true,
-            'options' => HighlightModel::getOptionsArray(),
+            //'options' => HighlightModel::getOptionsArray(), // !
             'eval' => ['mandatory' => true, 'includeBlankOption' => true, 'tl_class' => 'w50 clr'],
             'sql' => ['type' => 'integer', 'default' => 0, 'unsigned' => true],
         ],
         'value' => [
             'inputType' => 'text',
             'eval' => ['mandatory' => true, 'tl_class' => 'w50', 'rgxp' => 'csvdigit'],
-            'save_callback' => [[DCAHelper::class, 'cleanCsvDigitList']],
+            //'save_callback' => [[DCAHelper::class, 'cleanCsvDigitList']], // !
             'sql' => ['type' => 'string', 'length' => 64, 'default' => ''],
         ],
     ],
